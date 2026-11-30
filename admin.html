@@ -1033,8 +1033,9 @@ details.box > .in { grid-template-columns: minmax(0, 1fr); } .in > * { min-width
 .es-env { border-color: var(--moss); } .es-ev { display: grid; grid-template-columns: 1fr auto; gap: 6px 8px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); } .es-ev .i b { display: block; } .es-ev .i small { display: block; color: var(--taupe); font-size: .78rem; } .es-ev .es-tel { grid-column: 1; min-width: 0; padding: 10px; border: 1.5px solid var(--line); border-radius: 10px; font: inherit; } .es-ev > .btn { grid-column: 2; grid-row: 1 / span 2; align-self: center; } .es-ev.ok .i b::after { content: ' ✓'; color: var(--moss); }
 .cv-r { display: flex; align-items: center; gap: 12px; padding: 14px 12px; margin-bottom: 6px; background: #fff; border: 1.5px solid var(--line); border-radius: 12px; min-height: 54px; cursor: pointer; } .cv-r input { width: 26px; height: 26px; flex: none; accent-color: var(--moss); } .cv-r .cv-n { flex: 1; font-size: 1.02rem; } .cv-r .cv-n i { font-size: .75rem; color: var(--taupe); } .cv-r.on { background: #e9f0dd; border-color: var(--moss); } .cv-r.on .cv-n { color: #3f5a22; } .cv-r .bg-x { flex: none; }
 .cv-stick { position: sticky; top: 0; z-index: 5; background: var(--cream, #f5efe6); padding: 8px 0; } .cv-pl { background: #fff; border: 1.5px solid var(--line); border-radius: 14px; padding: 10px 14px; } .cv-big { display: flex; align-items: baseline; gap: 8px; } .cv-big b { font-size: 2.2rem; line-height: 1; } .cv-big span { color: var(--taupe); } .cv-sm { font-size: .85rem; color: var(--taupe); margin: 2px 0 6px; }
-.cv-ev { width: 100%; text-align: left; cursor: pointer; } #cvNomes { width: 100%; box-sizing: border-box; font: inherit; padding: 10px; border: 1.5px solid var(--line); border-radius: 10px; } #cvBusca { width: 100%; box-sizing: border-box; padding: 12px; border: 1.5px solid var(--line); border-radius: 12px; font: inherit; }
+.cv-ev { width: 100%; text-align: left; cursor: pointer; } #cvNomes { width: 100%; line-height: 1.5; box-sizing: border-box; font: inherit; padding: 10px; border: 1.5px solid var(--line); border-radius: 10px; } #cvBusca { width: 100%; box-sizing: border-box; padding: 12px; border: 1.5px solid var(--line); border-radius: 12px; font: inherit; }
 #cvViewer { position: fixed; inset: 0; z-index: 200; background: #1d1612f2; display: flex; flex-direction: column; } #cvViewer[hidden] { display: none; } .cv-vh { display: flex; gap: 8px; padding: 10px; } .cv-vb { flex: 1; overflow: auto; text-align: center; -webkit-overflow-scrolling: touch; } .cv-vb img { max-width: none; width: 100%; } .cv-vb iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+#esSub { overflow-x: auto; } .cv-up { display: block; text-align: center; cursor: pointer; margin-top: 8px; }
 body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.html"] { display: none !important; }
 /* gestão bar — refinamento mobile */
 #bgSub { display: flex; width: 100%; } #bgSub button { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 7px 2px; font-size: .72rem; line-height: 1.15; } #bgSub button i { font-style: normal; font-size: 1.15rem; line-height: 1.1; }
@@ -1361,7 +1362,7 @@ body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.ht
 
     <section id="v-escala" class="view" hidden>
       <div class="head"><h2>Escala</h2><span id="esSt" class="hint"></span></div>
-      <div class="seg" id="esSub" style="margin-bottom:12px"><button type="button" data-es="eventos" class="on">Eventos</button><button type="button" data-es="massa">Em massa</button><button type="button" data-es="pessoas">Pessoas</button><button type="button" data-es="enviar">Enviar</button><button type="button" data-es="padroes">Padrões</button></div>
+      <div class="seg" id="esSub" style="margin-bottom:12px"><button type="button" data-es="eventos" class="on">Eventos</button><button type="button" data-es="massa">Em massa</button><button type="button" data-es="pessoas">Pessoas</button><button type="button" data-es="enviar">Enviar</button><button type="button" data-es="pag">Pagamentos</button><button type="button" data-es="padroes">Padrões</button></div>
       <div id="esCorpo"></div>
     </section>
 
@@ -3140,7 +3141,7 @@ body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.ht
   /* ==========================================================================
      Lista de convidados — subir a lista da cliente, marcar quem chegou, contar
      ========================================================================== */
-  const CV = { docs: [], cur: null, d: null, arq: {}, q: '', f: 'todos', ger: false, ok: false, pend: 0, novo: { ev: '', nome: '' }, t: null };
+  const CV = { rasc: null, docs: [], cur: null, d: null, arq: {}, q: '', f: 'todos', ger: false, ok: false, pend: 0, novo: { ev: '', nome: '' }, t: null };
   const cvId = function () { return Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-3); };
   const cvPessoas = function (d) { return (d.lista || []).map(function (p) { return { id: p.id, n: p.n, extra: false }; }).concat(Object.keys(d.extra || {}).map(function (k) { return { id: k, n: d.extra[k].n, extra: true }; })); };
   const cvConta = function (d) { const ps = cvPessoas(d), pr = ps.filter(function (p) { return (d.ok || {})[p.id]; }).length; return { tot: ps.length, pr: pr, lista: (d.lista || []).length, extra: Object.keys(d.extra || {}).length }; };
@@ -3157,11 +3158,11 @@ body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.ht
   function cvVLista() {
     const docs = CV.docs.slice().sort(function (a, b) { return String(b.data || '').localeCompare(String(a.data || '')); });
     let h = '';
-    if (!cvGuestMode) {
+    {
       const evs = esEventos().filter(function (x) { return !CV.docs.some(function (d) { return d.evId === x.id; }); }).sort(porDataEv);
-      h += '<details class="bg-det"' + (docs.length ? '' : ' open') + '><summary>+ Nova lista de convidados</summary><div class="bg-card flat"><div class="f"><label>Evento</label><select id="cvNovoEv"><option value="">— escolha o evento —</option>' + evs.map(function (x) { const dm = esDM(x.dataEvento); return '<option value="' + esc(x.id) + '">' + dm.d + ' ' + dm.m + ' · ' + esc(esNomeEv(x)) + '</option>'; }).join('') + '<option value="__outro">Outro (digitar nome)…</option></select></div><div class="f" id="cvNovoNomeW" hidden><label>Nome do evento</label><input id="cvNovoNome" placeholder="Ex.: Aniversário da Carol"></div><div class="f" id="cvNovoDataW" hidden><label>Data</label><input type="date" id="cvNovoData"></div><button type="button" class="btn pri" data-cvb="criar">Criar lista</button></div></details>';
+      h += '<details class="bg-det"' + (docs.length ? '' : ' open') + '><summary>+ Nova lista de convidados</summary><div class="bg-card flat"><div class="f"><label>Evento</label><select id="cvNovoEv"><option value="">— escolha o evento —</option>' + evs.map(function (x) { const dm = esDM(x.dataEvento); return '<option value="' + esc(x.id) + '">' + dm.d + ' ' + dm.m + ' · ' + esc(esNomeEv(x)) + '</option>'; }).join('') + '<option value="__outro"' + (evs.length ? '' : ' selected') + '>' + (evs.length ? 'Outro (digitar nome)…' : 'Digitar o nome do evento') + '</option></select></div><div class="f" id="cvNovoNomeW"' + (evs.length ? ' hidden' : '') + '><label>Nome do evento</label><input id="cvNovoNome" placeholder="Ex.: Aniversário da Carol"></div><div class="f" id="cvNovoDataW"' + (evs.length ? ' hidden' : '') + '><label>Data</label><input type="date" id="cvNovoData"></div><button type="button" class="btn pri" data-cvb="criar">Criar lista</button></div></details>';
     }
-    if (!docs.length) return h + '<p class="hint">' + (cvGuestMode ? 'Nenhuma lista foi liberada para você ainda.' : 'Nenhuma lista ainda. Crie uma acima, suba o arquivo da cliente e digite os nomes.') + '</p>';
+    if (!docs.length) return h + '<p class="hint">Nenhuma lista ainda. Crie uma acima, envie a foto ou o PDF da cliente e o app lê os nomes.</p>';
     return h + docs.map(function (d) {
       const c = cvConta(d), dm = esDM(d.data), pc = c.tot ? Math.round(c.pr / c.tot * 100) : 0;
       return '<button type="button" class="bg-ev cv-ev" data-cvabrir="' + esc(d.id) + '"><div class="es-hdd"><b>' + dm.d + '</b><small>' + dm.m + '</small></div><div class="i"><b>' + esc(d.nome) + '</b><small>' + c.pr + ' de ' + c.tot + ' presentes' + (c.extra ? ' (' + c.extra + ' fora da lista)' : '') + '</small><span class="bg-bar"><span style="width:' + pc + '%"></span></span></div></button>';
@@ -3170,9 +3171,9 @@ body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.ht
   function cvLinhas() {
     const d = CV.d, q = esNz(CV.q), ps = cvPessoas(d).filter(function (p) { return (!q || esNz(p.n).indexOf(q) >= 0) && (CV.f === 'todos' || (CV.f === 'faltam' ? !d.ok[p.id] : !!d.ok[p.id])); });
     ps.sort(function (a, b) { return a.n.localeCompare(b.n, 'pt-BR'); });
-    if (!ps.length) return '<p class="hint">' + (cvPessoas(d).length ? 'Ninguém encontrado com esse filtro.' : 'A lista está vazia. ' + (cvGuestMode ? '' : 'Toque em “Gerenciar” para colar os nomes.')) + '</p>';
+    if (!ps.length) return '<p class="hint">' + (cvPessoas(d).length ? 'Ninguém encontrado com esse filtro.' : 'A lista está vazia. ' + 'Envie a foto ou o PDF da cliente em “Gerenciar”.') + '</p>';
     return ps.map(function (p) {
-      return '<label class="cv-r' + (d.ok[p.id] ? ' on' : '') + '"><input type="checkbox" data-cvok="' + esc(p.id) + '"' + (d.ok[p.id] ? ' checked' : '') + '><span class="cv-n">' + esc(p.n) + (p.extra ? ' <i>(fora da lista)</i>' : '') + '</span>' + (CV.ger && !cvGuestMode ? '<button type="button" class="bg-x" data-cvrem="' + esc(p.id) + '" aria-label="Remover">✕</button>' : '') + '</label>';
+      return '<label class="cv-r' + (d.ok[p.id] ? ' on' : '') + '"><input type="checkbox" data-cvok="' + esc(p.id) + '"' + (d.ok[p.id] ? ' checked' : '') + '><span class="cv-n">' + esc(p.n) + (p.extra ? ' <i>(fora da lista)</i>' : '') + '</span>' + (CV.ger ? '<button type="button" class="bg-x" data-cvrem="' + esc(p.id) + '" aria-label="Remover">✕</button>' : '') + '</label>';
     }).join('');
   }
   function cvPlacar() {
@@ -3188,18 +3189,21 @@ body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.ht
       '<div class="bg-chips">' + [['todos', 'Todos'], ['faltam', 'Faltam'], ['presentes', 'Presentes']].map(function (f) { return '<button type="button" class="bg-chip' + (CV.f === f[0] ? ' on' : '') + '" data-cvf="' + f[0] + '">' + f[1] + '</button>'; }).join('') + '<button type="button" class="bg-chip" data-cvb="atualiza">↻ Atualizar</button></div>' +
       '<div id="cvLinhas">' + cvLinhas() + '</div>' +
       '<div class="bg-card"><div class="f"><label>Chegou alguém que não está na lista?</label><input id="cvExtra" placeholder="Nome" autocomplete="off"></div><button type="button" class="btn sm" data-cvb="extra">＋ Adicionar e marcar presente</button></div>';
-    if (!cvGuestMode) {
-      h += '<button type="button" class="btn bg-big" data-cvb="ger">' + (CV.ger ? 'Fechar gerenciamento' : '✎ Gerenciar lista (nomes, arquivos)') + '</button>';
-      if (CV.ger) h += '<div class="bg-card"><h3>Arquivo da cliente</h3><p class="hint" style="margin-top:0">Foto ou PDF pequeno (até ~650 KB). Fica guardado para consulta na hora do evento. Foto grande é reduzida sozinha.</p>' + arqs.map(function (a) { return '<div class="bg-row"><div class="n">' + esc(a.nome) + '</div><button type="button" class="btn sm ghost" data-cvarqdel="' + esc(a.id) + '">🗑</button></div>'; }).join('') + '<input type="file" id="cvFile" accept="image/*,application/pdf" style="margin-top:8px"></div>' +
-        '<div class="bg-card"><h3>Adicionar nomes</h3><p class="hint" style="margin-top:0">Cole ou digite um nome por linha (olhando a foto da cliente). Nomes repetidos são ignorados.</p><textarea id="cvNomes" rows="7" placeholder="Maria Souza&#10;João Lima&#10;…"></textarea><button type="button" class="btn pri" data-cvb="nomes" style="margin-top:8px">Adicionar à lista</button></div>' +
-        '<div class="bg-card"><div class="bg-acts"><button type="button" class="btn sm ghost" data-cvb="zera">Desmarcar todos</button><button type="button" class="btn sm ghost" data-cvb="excluir">🗑 Excluir esta lista</button></div></div>';
+    h += '<button type="button" class="btn bg-big" data-cvb="ger">' + (CV.ger ? 'Fechar gerenciamento' : '✎ Gerenciar lista (enviar arquivo, nomes)') + '</button>';
+    if (CV.ger) {
+      h += '<div class="bg-card"><h3>1. Envie a lista da cliente</h3><p class="hint" style="margin-top:0">Foto (da galeria ou câmera) ou PDF. O app lê os nomes sozinho e você só confere. Lista escrita à mão pode sair com erros: por isso você revisa antes de adicionar.</p>' +
+        arqs.map(function (a) { return '<div class="bg-row"><div class="n">📄 ' + esc(a.nome) + '</div><button type="button" class="btn sm ghost" data-cvarqdel="' + esc(a.id) + '">🗑</button></div>'; }).join('') +
+        '<label class="btn pri bg-big cv-up" for="cvFile">📷 Escolher foto ou PDF</label><input type="file" id="cvFile" accept="image/*,application/pdf" hidden><p class="hint" id="cvOcr" style="margin:6px 0 0"></p></div>';
+      if (CV.rasc !== null) h += '<div class="bg-card es-env"><h3>2. Confira os nomes lidos</h3><p class="hint" style="margin-top:0"><b id="cvRascN">' + cvNomesDe(CV.rasc).length + '</b> nomes encontrados em ordem alfabética. Corrija o que veio errado e apague o que não for nome (uma pessoa por linha).</p><textarea id="cvNomes" rows="12">' + esc(CV.rasc) + '</textarea><div class="bg-acts" style="margin-top:8px"><button type="button" class="btn pri" data-cvb="nomes">Adicionar à lista</button><button type="button" class="btn ghost" data-cvb="descarta">Descartar</button></div></div>';
+      else h += '<details class="bg-det"><summary>Ou digitar / colar os nomes</summary><div class="bg-card flat"><textarea id="cvNomes" rows="7" placeholder="Maria Souza&#10;João Lima&#10;…"></textarea><button type="button" class="btn pri" data-cvb="nomes" style="margin-top:8px">Adicionar à lista</button></div></details>';
+      h += '<div class="bg-card"><div class="bg-acts"><button type="button" class="btn sm ghost" data-cvb="zera">Desmarcar todos</button><button type="button" class="btn sm ghost" data-cvb="excluir">🗑 Excluir esta lista</button></div></div>';
     }
     return h;
   }
   async function cvAbre(id) {
     try { CV.d = await limite(QE.db.convGet(id), 15000); } catch (e) { return toast('Não consegui abrir a lista (' + (e.code || e.message) + ').', true); }
     if (!CV.d) return toast('Lista não encontrada.', true);
-    CV.d.ok = CV.d.ok || {}; CV.d.extra = CV.d.extra || {}; CV.d.lista = CV.d.lista || {}; CV.d.lista = Array.isArray(CV.d.lista) ? CV.d.lista : []; CV.cur = id; CV.q = ''; CV.f = 'todos'; CV.ger = false; cvRender(); window.scrollTo(0, 0);
+    CV.d.ok = CV.d.ok || {}; CV.d.extra = CV.d.extra || {}; CV.d.lista = CV.d.lista || {}; CV.d.lista = Array.isArray(CV.d.lista) ? CV.d.lista : []; CV.cur = id; CV.q = ''; CV.f = 'todos'; CV.rasc = null; CV.ger = !(CV.d.lista || []).length; cvRender(); window.scrollTo(0, 0);
     clearInterval(CV.t); CV.t = setInterval(cvPoll, 20000);
   }
   async function cvPoll() {
@@ -3207,6 +3211,52 @@ body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.ht
     try { const n = await QE.db.convGet(CV.cur); if (!n || CV.pend) return; n.ok = n.ok || {}; n.extra = n.extra || {}; n.lista = n.lista || []; if (JSON.stringify([n.ok, n.extra, n.lista]) !== JSON.stringify([CV.d.ok, CV.d.extra, CV.d.lista])) { CV.d = n; cvAtualizaTela(); } } catch (e) { /* tenta na próxima */ }
   }
   function cvAtualizaTela() { const pl = $('#cvPlacar'), ln = $('#cvLinhas'); if (pl) pl.innerHTML = cvPlacar(); if (ln) ln.innerHTML = cvLinhas(); }
+  /* ---- leitura do texto da foto/PDF (OCR roda no navegador; nada sai para servidor nosso) ---- */
+  const cvScript = {}; function cvCarrega(url) { return cvScript[url] || (cvScript[url] = new Promise(function (res, rej) { const sc = document.createElement('script'); sc.src = url; sc.onload = res; sc.onerror = function () { delete cvScript[url]; rej(new Error('sem internet para baixar o leitor de texto')); }; document.head.appendChild(sc); })); }
+  const CV_PAL = /^(lista|convidados?|nome|nomes|evento|data|telefone|tel|mesa|mesas|total|assinatura|obs|observa[cç][aã]o|presen[cç]a|cpf|rg|pagina|p[aá]gina|adulto|adultos|crian[cç]a|criancas|crian[cç]as|sim|n[aã]o|ok)\b/i;
+  function cvNomesDe(txt) {
+    const vistos = {}, out = [], mi = { da: 1, de: 1, do: 1, das: 1, dos: 1, e: 1 };
+    String(txt || '').split(/\r?\n/).forEach(function (ln) {
+      ln.split(/\t| {3,}|\|/).forEach(function (seg) {
+        let n = seg.replace(/\s+(mesa|tel|cel|fone|whats\w*|crian[cç]a|adulto)\b.*$/i, '').replace(/^[\s\d.)\]\-–—•*·_:;,]+/, '').replace(/[\d(][\d\s().\-+x]{4,}$/i, '').replace(/[^A-Za-zÀ-ÿ'’.\- ]/g, ' ').replace(/\s+/g, ' ').trim().replace(/^[.\-'’ ]+|[-'’ ]+$/g, '');
+        if (n.replace(/[^A-Za-zÀ-ÿ]/g, '').length < 3 || CV_PAL.test(n)) return;
+        n = n.split(' ').filter(function (p) { return p.replace(/[^A-Za-zÀ-ÿ]/g, '').length > 1 || mi[p.toLowerCase()]; }).join(' '); if (n.length < 3) return;
+        n = n.split(' ').map(function (p) { return (p === p.toUpperCase() || p === p.toLowerCase()) && p.length > 1 ? p.toLowerCase().replace(/(^|[\-'’])([a-zà-ÿ])/g, function (m, a, c) { return a + c.toUpperCase(); }) : p; }).join(' ').replace(/\b(Da|De|Do|Das|Dos|E)\b/g, function (m) { return m.toLowerCase(); });
+        const k = esNz(n); if (vistos[k]) return; vistos[k] = 1; out.push(n);
+      });
+    });
+    return out.sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); });
+  }
+  async function cvOcrCanvas(cvs, w) { const r = await w.recognize(cvs); return r.data.text; }
+  function cvImgCanvas(src, mx) {
+    return new Promise(function (res, rej) {
+      const im = new Image(); im.onerror = function () { rej(new Error('imagem inválida')); };
+      im.onload = function () { const k = Math.min(1, mx / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k); const cx = c.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, c.width, c.height); cx.filter = 'grayscale(1) contrast(1.25)'; cx.drawImage(im, 0, 0, c.width, c.height); res(c); };
+      im.src = src;
+    });
+  }
+  async function cvLeArquivo(file, msg) {
+    await cvCarrega('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
+    const mkWorker = async function () { msg('Baixando o leitor de texto (só na primeira vez)…'); return window.Tesseract.createWorker('por', 1, { logger: function (m) { if (m.status === 'recognizing text') msg('Lendo a lista… ' + Math.round((m.progress || 0) * 100) + '%'); else if (m.status) msg('Preparando o leitor de texto…'); } }); };
+    let texto = '';
+    if (file.type === 'application/pdf') {
+      await cvCarrega('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js'); window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      const pdf = await window.pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise, n = Math.min(pdf.numPages, 20); let w = null;
+      for (let p = 1; p <= n; p++) {
+        msg('Lendo a página ' + p + ' de ' + n + '…'); const pg = await pdf.getPage(p), tc = await pg.getTextContent(), linhas = {};
+        tc.items.forEach(function (it) { if (!String(it.str).trim()) return; const y = Math.round(it.transform[5] / 3); (linhas[y] = linhas[y] || []).push({ x: it.transform[4], t: it.str, w: it.width }); });
+        const tx = Object.keys(linhas).map(Number).sort(function (a, b) { return b - a; }).map(function (y) { const it = linhas[y].sort(function (a, b) { return a.x - b.x; }); let l = '', fim = null; it.forEach(function (z) { l += (fim !== null && z.x - fim > 18 ? '\t' : fim !== null ? ' ' : '') + z.t; fim = z.x + z.w; }); return l; }).join('\n');
+        if (tx.replace(/\s/g, '').length > 40) { texto += tx + '\n'; continue; }
+        const vp = pg.getViewport({ scale: 2.2 }), c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height; await pg.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+        w = w || await mkWorker(); texto += await cvOcrCanvas(c, w) + '\n';
+      }
+      if (w) await w.terminate();
+    } else {
+      const url = URL.createObjectURL(file); let w;
+      try { const c = await cvImgCanvas(url, 2400); w = await mkWorker(); texto = await cvOcrCanvas(c, w); } finally { URL.revokeObjectURL(url); if (w) await w.terminate(); }
+    }
+    msg(''); return texto;
+  }
   function cvArqComprime(file) {
     return new Promise(function (res, rej) {
       const fr = new FileReader(); fr.onerror = function () { rej(new Error('não consegui ler o arquivo')); };
@@ -3264,8 +3314,9 @@ body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.ht
       let n = 0, rep2 = 0; linhas.forEach(function (l) { const k = esNz(l); if (ja[k]) { rep2++; return; } ja[k] = 1; CV.d.lista.push({ id: cvId(), n: l }); n++; });
       if (!n) return toast(rep2 ? 'Todos esses nomes já estavam na lista.' : 'Digite pelo menos um nome.', true);
       try { await QE.db.convUpd(CV.cur, { lista: CV.d.lista }); } catch (er) { return toast('Não consegui salvar (' + (er.code || er.message) + ').', true); }
-      $('#cvNomes').value = ''; cvRender(); toast(n + ' nome(s) adicionado(s)' + (rep2 ? ', ' + rep2 + ' repetido(s) ignorado(s)' : '') + '.'); return;
+      CV.rasc = null; cvRender(); toast(n + ' nome(s) adicionado(s)' + (rep2 ? ', ' + rep2 + ' repetido(s) ignorado(s)' : '') + '.'); return;
     }
+    if (b === 'descarta') { CV.rasc = null; cvRender(); return; }
     if (b === 'zera') { if (!confirm('Desmarcar todos os presentes?')) return; CV.d.ok = {}; try { await QE.db.convUpd(CV.cur, { ok: {}, upd: Date.now() }); } catch (er) { toast('Não consegui salvar.', true); } cvRender(); return; }
     if (b === 'excluir') { if (!confirm('Excluir esta lista de convidados e os arquivos dela? Não dá para desfazer.')) return; try { await QE.db.convDel(CV.cur, (CV.d.arq || []).map(function (a) { return a.id; })); } catch (er) { return toast('Não consegui excluir.', true); } CV.docs = CV.docs.filter(function (y) { return y.id !== CV.cur; }); clearInterval(CV.t); CV.cur = null; CV.d = null; cvRender(); return; }
   });
@@ -3277,12 +3328,15 @@ body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.ht
       try { await QE.db.convOk(CV.cur, id, v); } catch (er) { CV.d.ok[id] = !v; cvAtualizaTela(); toast('Não consegui salvar a marcação (' + (er.code || er.message) + '). Confira a conexão.', true); } finally { CV.pend--; } return;
     }
     if (t.id === 'cvFile' && t.files && t.files[0]) {
-      const f = t.files[0]; $('#cvSt').textContent = 'Enviando arquivo…';
-      try { const r = await cvArqComprime(f), aid = CV.cur + '_' + cvId(); await QE.db.convArqSet(aid, { tipo: r.tipo, nome: f.name, data: r.data, em: Date.now() }); CV.d.arq = (CV.d.arq || []).concat([{ id: aid, tipo: r.tipo, nome: f.name }]); await QE.db.convUpd(CV.cur, { arq: CV.d.arq }); CV.arq[aid] = { tipo: r.tipo, nome: f.name, data: r.data }; toast('Arquivo salvo.'); cvRender(); }
-      catch (er) { toast('Não consegui enviar: ' + (er.message || er), true); } finally { $('#cvSt').textContent = ''; } return;
+      const f = t.files[0]; t.value = '';
+      const st = $('#cvOcr'); if (st) st.textContent = 'Guardando o arquivo…';
+      cvArqComprime(f).then(async function (r) { const aid = CV.cur + '_' + cvId(); await QE.db.convArqSet(aid, { tipo: r.tipo, nome: f.name, data: r.data, em: Date.now() }); CV.d.arq = (CV.d.arq || []).concat([{ id: aid, tipo: r.tipo, nome: f.name }]); await QE.db.convUpd(CV.cur, { arq: CV.d.arq }); CV.arq[aid] = { tipo: r.tipo, nome: f.name, data: r.data }; }).catch(function (er) { toast('Não guardei o arquivo (' + (er.message || er) + '), mas vou ler os nomes mesmo assim.'); });
+      try { const txt = await cvLeArquivo(f, function (m) { const e2 = $('#cvOcr'); if (e2) e2.textContent = m; }); CV.rasc = cvNomesDe(txt).join('\n'); if (!CV.rasc) toast('Não consegui achar nomes nesse arquivo. Tente uma foto mais nítida ou digite os nomes.', true); cvRender(); const ta = $('#cvNomes'); if (ta) ta.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      catch (er) { console.error(er); const e2 = $('#cvOcr'); if (e2) e2.textContent = ''; toast('Não consegui ler o arquivo: ' + (er.message || er), true); cvRender(); }
+      return;
     }
   });
-  $('#v-conv').addEventListener('input', function (e) { if (e.target.id === 'cvBusca') { CV.q = e.target.value; const ln = $('#cvLinhas'); if (ln) ln.innerHTML = cvLinhas(); } });
+  $('#v-conv').addEventListener('input', function (e) { if (e.target.id === 'cvNomes') { const nn = $('#cvRascN'); if (nn) nn.textContent = cvNomesDe(e.target.value).length; return; } if (e.target.id === 'cvBusca') { CV.q = e.target.value; const ln = $('#cvLinhas'); if (ln) ln.innerHTML = cvLinhas(); } });
   document.body.addEventListener('click', function (e) { const t = e.target.closest('#cvViewer button'); if (!t) return; const b = t.dataset.cvb; if (b === 'vfecha') $('#cvViewer').hidden = true; if (b === 'vabre') { const a = CV.arq[$('#cvViewer').dataset.aid]; if (a) fetch(a.data).then(function (r) { return r.blob(); }).then(function (bb) { window.open(URL.createObjectURL(bb), '_blank'); }); } });
 
   /* ---------- Navegação ---------- */
@@ -5641,7 +5695,7 @@ body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.ht
   function esRender() {
     $$('#esSub button').forEach(function (b) { b.classList.toggle('on', b.dataset.es === ES.sub); });
     let h = ES.ok ? '' : '<p class="demo">' + esc(ES.msg) + ' <button type="button" class="btn sm" data-esb="retry">Tentar de novo</button></p>';
-    const v = { eventos: esVEventos, massa: esVMassa, pessoas: esVPessoas, enviar: esVEnviar, padroes: esVPadroes }[ES.sub];
+    const v = { eventos: esVEventos, massa: esVMassa, pessoas: esVPessoas, enviar: esVEnviar, pag: esVPag, padroes: esVPadroes }[ES.sub];
     if (ES.sub === 'eventos' && ES.ev) { const x = lista.find(function (y) { return y.id === ES.ev; }); h += x ? esVEvento(x) : esVEventos(); } else h += v();
     const fn = esFuncList();
     h += '<datalist id="esFunc">' + fn.map(function (f) { return '<option value="' + esc(f) + '">'; }).join('') + '</datalist><datalist id="esPess">' + ES.c.pessoas.map(function (p) { return '<option value="' + esc(p.nome) + '">'; }).join('') + '</datalist>';
@@ -5784,6 +5838,43 @@ body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.ht
     const x = lista.find(function (y) { return y.id === xid; }); if (!x) return;
     const ls = esEscala(x).linhas.filter(function (l) { return esNz(l.nome) === esNz(ES.pessoa); }); ls.forEach(function (l, i) { l.valor = i === 0 ? valor : ''; }); esSalvaEv(x);
   }
+  /* ---------- Pagamentos: quem trabalhou nos eventos escolhidos e quanto pagar ---------- */
+  function esPgDados() {
+    const evs = esEventos().filter(function (x) { return ES.pgSel && ES.pgSel[x.id]; }).sort(porDataEv), pes = {}, ord = []; let semValor = 0;
+    evs.forEach(function (x) {
+      esEscala(x).linhas.forEach(function (l) {
+        const n = String(l.nome || '').trim(); if (!n) return; const k = esNz(n);
+        if (!pes[k]) { pes[k] = { nome: n, k: k, dias: {}, ls: [] }; ord.push(pes[k]); }
+        const p = pes[k]; (p.dias[x.id] = p.dias[x.id] || { x: x, ls: [] }).ls.push(l); p.ls.push(l);
+      });
+    });
+    ord.forEach(function (p) { p.tot = esDiaVal(p.ls); p.pago = esDiaVal(p.ls.filter(function (l) { return l.pago; })); p.sem = Object.keys(p.dias).filter(function (id) { return !esDiaVal(p.dias[id].ls); }).length; semValor += p.sem; });
+    ord.sort(function (a, b) { return a.nome.localeCompare(b.nome, 'pt-BR'); });
+    return { evs: evs, pes: ord, tot: ord.reduce(function (t, p) { return t + p.tot; }, 0), pago: ord.reduce(function (t, p) { return t + p.pago; }, 0), semValor: semValor };
+  }
+  function esPgTexto(d) {
+    return 'Pagamentos da escala\n' + d.evs.map(function (x) { return '• ' + QE.fmtData(x.dataEvento).slice(0, 5) + ' ' + esNomeEv(x); }).join('\n') + '\n\n' + d.pes.map(function (p) { return p.nome + ' — ' + Object.keys(p.dias).length + ' dia(s) — ' + QE.brl(p.tot) + (p.pago >= p.tot && p.tot ? ' (pago)' : p.pago ? ' (pago ' + QE.brl(p.pago) + ')' : ''); }).join('\n') + '\n\nTotal: ' + QE.brl(d.tot) + ' · pago ' + QE.brl(d.pago) + ' · falta ' + QE.brl(d.tot - d.pago);
+  }
+  function esVPag() {
+    ES.pgSel = ES.pgSel || {};
+    const todos = esEventos().sort(function (a, b) { return porDataEv(b, a); }), hoje = QE.hoje();
+    let h = '<div class="bg-card"><h3>Escolha os eventos</h3><p class="hint" style="margin-top:0">Marque um ou mais eventos para ver quem trabalhou neles e quanto pagar a cada pessoa.</p><div class="bg-chips" style="margin:0 0 8px"><button type="button" class="bg-chip" data-esb="pgpass">Já realizados</button><button type="button" class="bg-chip" data-esb="pgprox">Próximos</button><button type="button" class="bg-chip" data-esb="pgtodos">Todos</button><button type="button" class="bg-chip" data-esb="pgnenhum">Nenhum</button></div>' +
+      (todos.length ? todos.map(function (x) {
+        const dm = esDM(x.dataEvento), ls = esEscala(x).linhas.filter(function (l) { return l.nome; }), t = esDiaVal(ls);
+        return '<label class="bg-sel"><input type="checkbox" data-espg="' + esc(x.id) + '"' + (ES.pgSel[x.id] ? ' checked' : '') + '><span><b>' + dm.d + ' ' + dm.m + ' · ' + esc(esNomeEv(x)) + '</b><small>' + (x.dataEvento && x.dataEvento < hoje ? 'realizado' : 'próximo') + ' · ' + ls.length + ' escalado(s)' + (t ? ' · ' + QE.brl(t) : ' · sem valores') + '</small></span></label>';
+      }).join('') : '<p class="hint">Nenhum evento ganho / em contrato ainda.</p>') + '</div>';
+    const d = esPgDados(); if (!d.evs.length) return h;
+    h += '<div class="bg-card es-env"><div class="bg-h"><h3>Resumo de ' + d.evs.length + ' evento(s)</h3><button type="button" class="btn sm" data-esb="pgcopia">Copiar</button></div>' +
+      '<div class="cv-big"><b>' + QE.brl(d.tot) + '</b><span>a pagar no total</span></div><div class="cv-sm">Pago ' + QE.brl(d.pago) + ' · falta ' + QE.brl(d.tot - d.pago) + ' · ' + d.pes.length + ' pessoa(s)</div>' +
+      (d.semValor ? '<p class="hint" style="margin:6px 0 0">⚠ ' + d.semValor + ' dia(s) de pessoas sem valor informado.</p>' : '') + '</div>' +
+      (d.pes.length ? d.pes.map(function (p) {
+        const nd = Object.keys(p.dias).length, quit = p.tot > 0 && p.pago >= p.tot, tudoPago = p.ls.every(function (l) { return l.pago; });
+        return '<details class="bg-det es-pgp"><summary><b>' + esc(p.nome) + '</b> · ' + nd + ' dia' + (nd === 1 ? '' : 's') + ' · <b>' + QE.brl(p.tot) + '</b>' + (quit ? ' ✓ pago' : p.pago ? ' · falta ' + QE.brl(p.tot - p.pago) : '') + '</summary><div class="bg-lista">' +
+          Object.keys(p.dias).map(function (id) { const z = p.dias[id], dm = esDM(z.x.dataEvento), v = esDiaVal(z.ls); return '<div class="es-pv" style="grid-template-columns:1fr auto"><div><b>' + dm.d + ' ' + dm.m + ' · ' + esc(z.x.empresa) + '</b><small>' + esc(z.ls.map(function (l) { return l.funcao || l.sec; }).join(' + ')) + '</small></div><b>' + (v ? QE.brl(v) : 'sem valor') + (z.ls.every(function (l) { return l.pago; }) ? ' ✓' : '') + '</b></div>'; }).join('') +
+          '</div><div class="bg-acts"><button type="button" class="btn sm' + (tudoPago ? '' : ' pri') + '" data-esb="pgpago:' + esc(p.k) + '">' + (tudoPago ? 'Desmarcar pago' : '✓ Marcar tudo pago') + '</button><button type="button" class="btn sm ghost" data-esb="ver:' + esc((ES.c.pessoas.find(function (y) { return esNz(y.nome) === p.k; }) || {}).id || '') + '">Abrir pessoa</button></div></details>';
+      }).join('') : '<p class="hint">Ninguém escalado nesses eventos.</p>');
+    return h;
+  }
   function esVPadroes() {
     const sc = ES.c.secoes;
     return '<h3 class="bg-t2" style="margin-top:0">Padrões por quantidade de convidados</h3><p class="hint" style="margin-top:0">Defina quantas pessoas de cada função um evento de determinado tamanho costuma pedir. Ao abrir a escala de um evento, o padrão da faixa dele é sugerido, e você pode ajustar tudo no evento.</p>' +
@@ -5880,6 +5971,7 @@ body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.ht
     if (t.id === 'eePessoa') { ES.pessoa = t.value; ES.incl = {}; esRender(); return; }
     if (t.id === 'eePass') { ES.passP = t.checked; esRender(); return; }
     if (t.id === 'eevOutros') { ES.envOutros = t.checked; return; }
+    if (ds.espg) { ES.pgSel = ES.pgSel || {}; ES.pgSel[ds.espg] = t.checked; esRender(); return; }
     if (ds.eeinc !== undefined) { ES.incl[ds.eeinc] = t.checked; return; }
     if (ds.esp) { const q = ds.esp.split(':'), p = ES.c.pessoas.find(function (y) { return y.id === q[1]; }); if (p && q[0] === 'nome') { /* nome mudou: atualiza as escalas já montadas */ const ant = p._ant || null; } return; }
     if (ds.espi) { esRender(); return; }
@@ -5953,6 +6045,9 @@ body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.ht
       const v = ($('#eePvAll').value || '').trim(); if (!v) return toast('Digite o valor.', true);
       esAgrupa(esAtrib(ES.pessoa, ES.passP)).forEach(function (a) { esPvSet(a.x.id, v); }); esRender(); toast('Valor aplicado a todos os dias.'); return;
     }
+    if (b === 'pgtodos' || b === 'pgnenhum' || b === 'pgpass' || b === 'pgprox') { ES.pgSel = {}; esEventos().forEach(function (y) { const pas = y.dataEvento && y.dataEvento < QE.hoje(); if (b === 'pgtodos' || (b === 'pgpass' && pas) || (b === 'pgprox' && !pas)) ES.pgSel[y.id] = true; }); if (b === 'pgnenhum') ES.pgSel = {}; esRender(); return; }
+    if (b === 'pgcopia') { const tx = esPgTexto(esPgDados()); (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(tx) : Promise.reject()).then(function () { toast('Resumo copiado.'); }).catch(function () { window.prompt('Copie o resumo:', tx); }); return; }
+    if (b.indexOf('pgpago:') === 0) { const k = b.slice(7), d = esPgDados(), p = d.pes.find(function (y) { return y.k === k; }); if (!p) return; const novo = !p.ls.every(function (l) { return l.pago; }); p.ls.forEach(function (l) { l.pago = novo; }); d.evs.forEach(esSalvaEv); esRender(); toast(novo ? 'Marcado como pago.' : 'Pagamento desmarcado.'); return; }
     if (b === 'envfecha') { ES.envAll = null; esRender(); return; }
     if (b.indexOf('envwa:') === 0 && x) {
       const k = b.slice(6), pe = esPessoasEv(x).find(function (p) { return p.k === k; }); if (!pe) return;
