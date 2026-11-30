@@ -1024,11 +1024,18 @@ details.box > .in { grid-template-columns: minmax(0, 1fr); } .in > * { min-width
 /* escala: outra função */
 .es-more { grid-column: 1 / -1; justify-self: start; background: none; border: 0; padding: 4px 0 0; color: var(--bark); font: inherit; font-size: .78rem; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; } .es-i { grid-column: 1 / -1; color: var(--moss); font-size: .78rem; }
 .es-dup { grid-column: 1 / -1; background: var(--paper); border: 1.5px dashed var(--gold, #c2a068); border-radius: 10px; padding: 10px; } .es-dup b { display: block; margin-bottom: 6px; font-size: .86rem; } .es-dup select, .es-dup input { width: 100%; min-height: 42px; padding: 6px 8px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; font: inherit; min-width: 0; } .es-dup .bg-acts { margin-bottom: 0; }
-.es-tb .es-ln > .es-more, .es-tb .es-ln > .es-i, .es-tb .es-ln > .es-dup { grid-column: 1 / -1; } .es-tb .es-ln > .es-more { justify-self: start; }
+.es-tb .es-ln > .es-more, .es-tb .es-ln > .es-i, .es-tb .es-ln > .es-dup, .es-tb .es-ln > .es-pg { grid-column: 1 / -1; }
+.es-pg { display: flex; align-items: center; gap: 8px; font-size: .8rem; color: var(--taupe); } .es-pg input[data-esf=valor] { max-width: 150px; } .es-pg label { display: flex; align-items: center; gap: 4px; white-space: nowrap; } .es-pg input[type=checkbox] { width: 18px; min-height: 18px; height: 18px; } .es-custo { margin: 6px 0 10px; font-size: .85rem; } .es-pv { display: grid; grid-template-columns: 1fr 110px auto; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); } .es-pv small { display: block; color: var(--taupe); } .es-pv input[type=text] { min-width: 0; padding: 9px; border: 1.5px solid var(--line); border-radius: 10px; font: inherit; } .es-pv label { font-size: .8rem; white-space: nowrap; } .es-tb .es-ln > .es-more { justify-self: start; }
 .bg-it { flex-wrap: wrap; } .bg-parl { flex: 1 1 100%; display: flex; gap: 14px; flex-wrap: wrap; padding-left: 2px; } .bg-lk { background: none; border: 0; padding: 4px 0; color: var(--bark); font: inherit; font-size: .8rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .bg-par { flex: 1 1 100%; background: var(--paper); border-radius: 10px; padding: 10px; } .bg-par label { display: block; font-weight: 600; margin-bottom: 6px; } .bg-par label small { font-weight: 400; color: var(--taupe); } .bg-par2 { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; } .bg-par2 input { flex: 1; min-width: 0; min-height: 46px; font-size: 1.15rem; text-align: center; border: 1.5px solid var(--bark); border-radius: 10px; background: #fff; } .bg-par2 span { color: var(--taupe); } .bg-par .bg-acts { margin: 0; }
 .bg-it .buy b i { font-style: normal; font-weight: 400; color: var(--taupe); font-size: .85em; } .bg-it .buy { min-width: 74px; } .bg-it .buy small { font-size: .7rem; } .bg-bar { display: block; height: 4px; border-radius: 2px; background: #e8dfd2; margin-top: 4px; overflow: hidden; } .bg-bar span { display: block; height: 100%; background: var(--moss); }
 .bg-chips { display: flex; gap: 6px; overflow-x: auto; padding: 0 0 8px; margin: 0 0 6px; -webkit-overflow-scrolling: touch; } .bg-chips > span { flex: none; align-self: center; font-size: .8rem; color: var(--taupe); } .bg-chip { flex: none; padding: 8px 14px; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; font: inherit; font-size: .85rem; cursor: pointer; white-space: nowrap; } .bg-chip.on { background: var(--bark); border-color: var(--bark); color: #fff; }
+.es-env { border-color: var(--moss); } .es-ev { display: grid; grid-template-columns: 1fr auto; gap: 6px 8px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); } .es-ev .i b { display: block; } .es-ev .i small { display: block; color: var(--taupe); font-size: .78rem; } .es-ev .es-tel { grid-column: 1; min-width: 0; padding: 10px; border: 1.5px solid var(--line); border-radius: 10px; font: inherit; } .es-ev > .btn { grid-column: 2; grid-row: 1 / span 2; align-self: center; } .es-ev.ok .i b::after { content: ' ✓'; color: var(--moss); }
+.cv-r { display: flex; align-items: center; gap: 12px; padding: 14px 12px; margin-bottom: 6px; background: #fff; border: 1.5px solid var(--line); border-radius: 12px; min-height: 54px; cursor: pointer; } .cv-r input { width: 26px; height: 26px; flex: none; accent-color: var(--moss); } .cv-r .cv-n { flex: 1; font-size: 1.02rem; } .cv-r .cv-n i { font-size: .75rem; color: var(--taupe); } .cv-r.on { background: #e9f0dd; border-color: var(--moss); } .cv-r.on .cv-n { color: #3f5a22; } .cv-r .bg-x { flex: none; }
+.cv-stick { position: sticky; top: 0; z-index: 5; background: var(--cream, #f5efe6); padding: 8px 0; } .cv-pl { background: #fff; border: 1.5px solid var(--line); border-radius: 14px; padding: 10px 14px; } .cv-big { display: flex; align-items: baseline; gap: 8px; } .cv-big b { font-size: 2.2rem; line-height: 1; } .cv-big span { color: var(--taupe); } .cv-sm { font-size: .85rem; color: var(--taupe); margin: 2px 0 6px; }
+.cv-ev { width: 100%; text-align: left; cursor: pointer; } #cvNomes { width: 100%; box-sizing: border-box; font: inherit; padding: 10px; border: 1.5px solid var(--line); border-radius: 10px; } #cvBusca { width: 100%; box-sizing: border-box; padding: 12px; border: 1.5px solid var(--line); border-radius: 12px; font: inherit; }
+#cvViewer { position: fixed; inset: 0; z-index: 200; background: #1d1612f2; display: flex; flex-direction: column; } #cvViewer[hidden] { display: none; } .cv-vh { display: flex; gap: 8px; padding: 10px; } .cv-vb { flex: 1; overflow: auto; text-align: center; -webkit-overflow-scrolling: touch; } .cv-vb img { max-width: none; width: 100%; } .cv-vb iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.html"] { display: none !important; }
 /* gestão bar — refinamento mobile */
 #bgSub { display: flex; width: 100%; } #bgSub button { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 7px 2px; font-size: .72rem; line-height: 1.15; } #bgSub button i { font-style: normal; font-size: 1.15rem; line-height: 1.1; }
 .bg-dica { margin: 0 0 12px; color: var(--taupe); font-size: .86rem; line-height: 1.4; } .bg-dica:empty { display: none; }
@@ -1068,6 +1075,7 @@ details.box > .in { grid-template-columns: minmax(0, 1fr); } .in > * { min-width
       <button data-v="deco">Decoração</button>
       <button data-v="bar">Gestão Bar</button>
       <button data-v="escala">Escala</button>
+      <button data-v="conv">Convidados</button>
       <button data-v="menus">Menus</button>
       <button data-v="fotos">Fotos</button>
     </nav>
@@ -1344,6 +1352,11 @@ details.box > .in { grid-template-columns: minmax(0, 1fr); } .in > * { min-width
         <div class="f"><label for="dcAjV">Posição vertical</label><input type="range" id="dcAjV" min="0" max="100"></div>
       </div></div>
       <input type="file" id="dcFile" accept="image/*" multiple hidden>
+    </section>
+
+    <section id="v-conv" class="view" hidden>
+      <div class="head"><h2>Lista de convidados</h2><span id="cvSt" class="hint"></span></div>
+      <div id="cvCorpo"></div>
     </section>
 
     <section id="v-escala" class="view" hidden>
@@ -2391,7 +2404,49 @@ details.box > .in { grid-template-columns: minmax(0, 1fr); } .in > * { min-width
         if (demo) { const o = ld(); if (o.fotos) delete o.fotos[k]; sv(o); return; }
         await fs.collection('fotos').doc(k).delete();
       },
-      onAuth(cb) { if (demo) { cb(true); return; } if (!auth) { cb(false); return; } auth.onAuthStateChanged(function (u) { cb(!!u); }); },
+      /* ---- lista de convidados (coleção própria: o login restrito só enxerga estas duas) ---- */
+      async convLista() {
+        if (demo) { const o = ld(); return Object.keys(o.conv || {}).map(function (k) { return Object.assign({ id: k }, o.conv[k]); }); }
+        const q = await fs.collection('convidados').get(); return q.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
+      },
+      async convGet(id) {
+        if (demo) { const c = (ld().conv || {})[id]; return c ? Object.assign({ id: id }, c) : null; }
+        const d = await fs.collection('convidados').doc(id).get(); return d.exists ? Object.assign({ id: d.id }, d.data()) : null;
+      },
+      async convSet(id, obj) {
+        if (demo) { const o = ld(); o.conv = o.conv || {}; o.conv[id] = clean(obj); sv(o); return; }
+        await fs.collection('convidados').doc(id).set(clean(obj));
+      },
+      async convUpd(id, parte) {
+        if (demo) { const o = ld(); o.conv = o.conv || {}; o.conv[id] = Object.assign(o.conv[id] || {}, clean(parte)); sv(o); return; }
+        await fs.collection('convidados').doc(id).update(clean(parte));
+      },
+      async convOk(id, gid, val) {
+        if (demo) { const o = ld(); const d = (o.conv || {})[id]; if (d) { d.ok = d.ok || {}; d.ok[gid] = !!val; d.upd = Date.now(); sv(o); } return; }
+        const u = { upd: Date.now() }; u['ok.' + gid] = !!val; await fs.collection('convidados').doc(id).update(u);
+      },
+      async convExtra(id, gid, nome) {
+        if (demo) { const o = ld(); const d = (o.conv || {})[id]; if (d) { d.extra = d.extra || {}; d.extra[gid] = { n: nome }; d.ok = d.ok || {}; d.ok[gid] = true; d.upd = Date.now(); sv(o); } return; }
+        const u = { upd: Date.now() }; u['extra.' + gid] = { n: nome }; u['ok.' + gid] = true; await fs.collection('convidados').doc(id).update(u);
+      },
+      async convArqGet(id) {
+        if (demo) return ((ld().connArq || {})[id]) || null;
+        const d = await fs.collection('convidados_arq').doc(id).get(); return d.exists ? d.data() : null;
+      },
+      async convArqSet(id, obj) {
+        if (demo) { const o = ld(); o.connArq = o.connArq || {}; o.connArq[id] = clean(obj); sv(o); return; }
+        await fs.collection('convidados_arq').doc(id).set(clean(obj));
+      },
+      async convArqDel(id) {
+        if (demo) { const o = ld(); if (o.connArq) delete o.connArq[id]; sv(o); return; }
+        await fs.collection('convidados_arq').doc(id).delete();
+      },
+      async convDel(id, arqIds) {
+        if (demo) { const o = ld(); if (o.conv) delete o.conv[id]; sv(o); return; }
+        for (const a of (arqIds || [])) { try { await fs.collection('convidados_arq').doc(a).delete(); } catch (e) { /* segue */ } }
+        await fs.collection('convidados').doc(id).delete();
+      },
+      onAuth(cb) { if (demo) { cb(true, ''); return; } if (!auth) { cb(false); return; } auth.onAuthStateChanged(function (u) { cb(!!u, u && u.email || ''); }); },
       login(email, senha) { return auth.signInWithEmailAndPassword(email, senha); },
       logout() { return demo || !auth ? Promise.resolve() : auth.signOut(); }
     };
@@ -3003,9 +3058,15 @@ details.box > .in { grid-template-columns: minmax(0, 1fr); } .in > * { min-width
   }
 
   /* ---------- Login / inicialização ---------- */
-  QE.db.onAuth(async function (ok) {
+  /* logins que só podem ver/marcar as listas de convidados (as regras do Firestore garantem isso no servidor; aqui é só a tela) */
+  const CONV_EMAILS = ['teste@quintadosesquilos.com'];
+  let cvGuestMode = false;
+  QE.db.onAuth(async function (ok, email) {
     if (!ok) { $('#login').hidden = false; $('#app').hidden = true; return; }
+    const guest = CONV_EMAILS.indexOf(String(email || '').toLowerCase()) >= 0;
+    if (booted && cvGuestMode !== guest) { location.reload(); return; }
     $('#login').hidden = true; $('#app').hidden = false; $('#demo').hidden = !QE.db.demo;
+    if (guest) { cvGuestMode = true; $('#demo').hidden = true; $('#tabs').hidden = true; booted = true; document.body.classList.add('cv-guest'); setTimeout(function () { view('conv'); }, 0); return; }
     if (booted) return; booted = true;
     $('#fStatus').innerHTML = '<option value="">Todos os status</option>' + Object.keys(STATUS).map(function (k) { return '<option value="' + k + '">' + STATUS[k] + '</option>'; }).join('');
     $('#edStatus').innerHTML = Object.keys(STATUS).map(function (k) { return '<option value="' + k + '">' + STATUS[k] + '</option>'; }).join('');
@@ -3076,9 +3137,157 @@ details.box > .in { grid-template-columns: minmax(0, 1fr); } .in > * { min-width
     if (erros.length) throw new Error(erros.join('; '));
   }
 
+  /* ==========================================================================
+     Lista de convidados — subir a lista da cliente, marcar quem chegou, contar
+     ========================================================================== */
+  const CV = { docs: [], cur: null, d: null, arq: {}, q: '', f: 'todos', ger: false, ok: false, pend: 0, novo: { ev: '', nome: '' }, t: null };
+  const cvId = function () { return Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-3); };
+  const cvPessoas = function (d) { return (d.lista || []).map(function (p) { return { id: p.id, n: p.n, extra: false }; }).concat(Object.keys(d.extra || {}).map(function (k) { return { id: k, n: d.extra[k].n, extra: true }; })); };
+  const cvConta = function (d) { const ps = cvPessoas(d), pr = ps.filter(function (p) { return (d.ok || {})[p.id]; }).length; return { tot: ps.length, pr: pr, lista: (d.lista || []).length, extra: Object.keys(d.extra || {}).length }; };
+  async function cvInit() {
+    CV.cur = null; CV.d = null; clearInterval(CV.t); $('#cvCorpo').innerHTML = '<p class="hint">Carregando…</p>';
+    try { CV.docs = await limite(QE.db.convLista(), 15000); CV.ok = true; $('#cvSt').textContent = ''; }
+    catch (e) { console.error(e); CV.ok = false; $('#cvCorpo').innerHTML = '<p class="hint">Não consegui carregar as listas (' + esc(e.code || e.message) + '). <button type="button" class="btn sm" data-cvb="init">Tentar de novo</button></p>'; return; }
+    cvRender();
+  }
+  function cvRender() {
+    if (CV.cur && CV.d) { $('#cvCorpo').innerHTML = cvVDetalhe(); return; }
+    $('#cvCorpo').innerHTML = cvVLista();
+  }
+  function cvVLista() {
+    const docs = CV.docs.slice().sort(function (a, b) { return String(b.data || '').localeCompare(String(a.data || '')); });
+    let h = '';
+    if (!cvGuestMode) {
+      const evs = esEventos().filter(function (x) { return !CV.docs.some(function (d) { return d.evId === x.id; }); }).sort(porDataEv);
+      h += '<details class="bg-det"' + (docs.length ? '' : ' open') + '><summary>+ Nova lista de convidados</summary><div class="bg-card flat"><div class="f"><label>Evento</label><select id="cvNovoEv"><option value="">— escolha o evento —</option>' + evs.map(function (x) { const dm = esDM(x.dataEvento); return '<option value="' + esc(x.id) + '">' + dm.d + ' ' + dm.m + ' · ' + esc(esNomeEv(x)) + '</option>'; }).join('') + '<option value="__outro">Outro (digitar nome)…</option></select></div><div class="f" id="cvNovoNomeW" hidden><label>Nome do evento</label><input id="cvNovoNome" placeholder="Ex.: Aniversário da Carol"></div><div class="f" id="cvNovoDataW" hidden><label>Data</label><input type="date" id="cvNovoData"></div><button type="button" class="btn pri" data-cvb="criar">Criar lista</button></div></details>';
+    }
+    if (!docs.length) return h + '<p class="hint">' + (cvGuestMode ? 'Nenhuma lista foi liberada para você ainda.' : 'Nenhuma lista ainda. Crie uma acima, suba o arquivo da cliente e digite os nomes.') + '</p>';
+    return h + docs.map(function (d) {
+      const c = cvConta(d), dm = esDM(d.data), pc = c.tot ? Math.round(c.pr / c.tot * 100) : 0;
+      return '<button type="button" class="bg-ev cv-ev" data-cvabrir="' + esc(d.id) + '"><div class="es-hdd"><b>' + dm.d + '</b><small>' + dm.m + '</small></div><div class="i"><b>' + esc(d.nome) + '</b><small>' + c.pr + ' de ' + c.tot + ' presentes' + (c.extra ? ' (' + c.extra + ' fora da lista)' : '') + '</small><span class="bg-bar"><span style="width:' + pc + '%"></span></span></div></button>';
+    }).join('');
+  }
+  function cvLinhas() {
+    const d = CV.d, q = esNz(CV.q), ps = cvPessoas(d).filter(function (p) { return (!q || esNz(p.n).indexOf(q) >= 0) && (CV.f === 'todos' || (CV.f === 'faltam' ? !d.ok[p.id] : !!d.ok[p.id])); });
+    ps.sort(function (a, b) { return a.n.localeCompare(b.n, 'pt-BR'); });
+    if (!ps.length) return '<p class="hint">' + (cvPessoas(d).length ? 'Ninguém encontrado com esse filtro.' : 'A lista está vazia. ' + (cvGuestMode ? '' : 'Toque em “Gerenciar” para colar os nomes.')) + '</p>';
+    return ps.map(function (p) {
+      return '<label class="cv-r' + (d.ok[p.id] ? ' on' : '') + '"><input type="checkbox" data-cvok="' + esc(p.id) + '"' + (d.ok[p.id] ? ' checked' : '') + '><span class="cv-n">' + esc(p.n) + (p.extra ? ' <i>(fora da lista)</i>' : '') + '</span>' + (CV.ger && !cvGuestMode ? '<button type="button" class="bg-x" data-cvrem="' + esc(p.id) + '" aria-label="Remover">✕</button>' : '') + '</label>';
+    }).join('');
+  }
+  function cvPlacar() {
+    const c = cvConta(CV.d), pc = c.tot ? Math.round(c.pr / c.tot * 100) : 0;
+    return '<div class="cv-pl"><div class="cv-big"><b>' + c.pr + '</b><span>de ' + c.tot + ' presentes</span></div><div class="cv-sm">Faltam ' + (c.tot - c.pr) + (c.extra ? ' · ' + c.extra + ' fora da lista' : '') + '</div><span class="bg-bar"><span style="width:' + pc + '%"></span></span></div>';
+  }
+  function cvVDetalhe() {
+    const d = CV.d, dm = esDM(d.data), arqs = d.arq || [];
+    let h = '<button type="button" class="btn ghost" data-cvb="voltar">← Todas as listas</button><div class="bg-card"><b>' + esc(d.nome) + '</b><small style="display:block;color:var(--taupe)">' + (d.data ? dm.d + ' ' + dm.m + ' · ' + esc(esDow(d.data)) : '') + '</small></div>' +
+      '<div class="cv-stick" id="cvPlacar">' + cvPlacar() + '</div>' +
+      (arqs.length ? '<div class="bg-acts">' + arqs.map(function (a, i) { return '<button type="button" class="btn sm" data-cvarq="' + esc(a.id) + '">📄 Ver ' + esc(a.nome || ('arquivo ' + (i + 1))) + '</button>'; }).join('') + '</div>' : '') +
+      '<div class="f"><input id="cvBusca" type="search" placeholder="🔍 Buscar nome…" value="' + esc(CV.q) + '" autocomplete="off"></div>' +
+      '<div class="bg-chips">' + [['todos', 'Todos'], ['faltam', 'Faltam'], ['presentes', 'Presentes']].map(function (f) { return '<button type="button" class="bg-chip' + (CV.f === f[0] ? ' on' : '') + '" data-cvf="' + f[0] + '">' + f[1] + '</button>'; }).join('') + '<button type="button" class="bg-chip" data-cvb="atualiza">↻ Atualizar</button></div>' +
+      '<div id="cvLinhas">' + cvLinhas() + '</div>' +
+      '<div class="bg-card"><div class="f"><label>Chegou alguém que não está na lista?</label><input id="cvExtra" placeholder="Nome" autocomplete="off"></div><button type="button" class="btn sm" data-cvb="extra">＋ Adicionar e marcar presente</button></div>';
+    if (!cvGuestMode) {
+      h += '<button type="button" class="btn bg-big" data-cvb="ger">' + (CV.ger ? 'Fechar gerenciamento' : '✎ Gerenciar lista (nomes, arquivos)') + '</button>';
+      if (CV.ger) h += '<div class="bg-card"><h3>Arquivo da cliente</h3><p class="hint" style="margin-top:0">Foto ou PDF pequeno (até ~650 KB). Fica guardado para consulta na hora do evento. Foto grande é reduzida sozinha.</p>' + arqs.map(function (a) { return '<div class="bg-row"><div class="n">' + esc(a.nome) + '</div><button type="button" class="btn sm ghost" data-cvarqdel="' + esc(a.id) + '">🗑</button></div>'; }).join('') + '<input type="file" id="cvFile" accept="image/*,application/pdf" style="margin-top:8px"></div>' +
+        '<div class="bg-card"><h3>Adicionar nomes</h3><p class="hint" style="margin-top:0">Cole ou digite um nome por linha (olhando a foto da cliente). Nomes repetidos são ignorados.</p><textarea id="cvNomes" rows="7" placeholder="Maria Souza&#10;João Lima&#10;…"></textarea><button type="button" class="btn pri" data-cvb="nomes" style="margin-top:8px">Adicionar à lista</button></div>' +
+        '<div class="bg-card"><div class="bg-acts"><button type="button" class="btn sm ghost" data-cvb="zera">Desmarcar todos</button><button type="button" class="btn sm ghost" data-cvb="excluir">🗑 Excluir esta lista</button></div></div>';
+    }
+    return h;
+  }
+  async function cvAbre(id) {
+    try { CV.d = await limite(QE.db.convGet(id), 15000); } catch (e) { return toast('Não consegui abrir a lista (' + (e.code || e.message) + ').', true); }
+    if (!CV.d) return toast('Lista não encontrada.', true);
+    CV.d.ok = CV.d.ok || {}; CV.d.extra = CV.d.extra || {}; CV.d.lista = CV.d.lista || {}; CV.d.lista = Array.isArray(CV.d.lista) ? CV.d.lista : []; CV.cur = id; CV.q = ''; CV.f = 'todos'; CV.ger = false; cvRender(); window.scrollTo(0, 0);
+    clearInterval(CV.t); CV.t = setInterval(cvPoll, 20000);
+  }
+  async function cvPoll() {
+    if (!CV.cur || $('#v-conv').hidden || CV.pend) return;
+    try { const n = await QE.db.convGet(CV.cur); if (!n || CV.pend) return; n.ok = n.ok || {}; n.extra = n.extra || {}; n.lista = n.lista || []; if (JSON.stringify([n.ok, n.extra, n.lista]) !== JSON.stringify([CV.d.ok, CV.d.extra, CV.d.lista])) { CV.d = n; cvAtualizaTela(); } } catch (e) { /* tenta na próxima */ }
+  }
+  function cvAtualizaTela() { const pl = $('#cvPlacar'), ln = $('#cvLinhas'); if (pl) pl.innerHTML = cvPlacar(); if (ln) ln.innerHTML = cvLinhas(); }
+  function cvArqComprime(file) {
+    return new Promise(function (res, rej) {
+      const fr = new FileReader(); fr.onerror = function () { rej(new Error('não consegui ler o arquivo')); };
+      fr.onload = function () {
+        if (file.type === 'application/pdf') { if (fr.result.length > 900000) return rej(new Error('PDF grande demais. Envie como foto ou tire um print das páginas.')); return res({ tipo: 'pdf', data: fr.result }); }
+        const im = new Image(); im.onerror = function () { rej(new Error('imagem inválida')); };
+        im.onload = function () {
+          let w = im.naturalWidth, h = im.naturalHeight, mx = 1800, q = 0.72, out = '';
+          for (let i = 0; i < 5; i++) { const k = Math.min(1, mx / Math.max(w, h)), cv = document.createElement('canvas'); cv.width = Math.round(w * k); cv.height = Math.round(h * k); const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(im, 0, 0, cv.width, cv.height); out = cv.toDataURL('image/jpeg', q); if (out.length < 880000) break; mx = Math.round(mx * 0.75); q = Math.max(0.5, q - 0.05); }
+          if (out.length >= 900000) return rej(new Error('imagem ainda grande demais'));
+          res({ tipo: 'img', data: out });
+        };
+        im.src = fr.result;
+      };
+      fr.readAsDataURL(file);
+    });
+  }
+  async function cvVeArq(aid) {
+    let a = CV.arq[aid];
+    if (!a) { try { a = await limite(QE.db.convArqGet(aid), 20000); } catch (e) { return toast('Não consegui abrir o arquivo (' + (e.code || e.message) + ').', true); } if (!a) return toast('Arquivo não encontrado.', true); CV.arq[aid] = a; }
+    let ov = $('#cvViewer'); if (!ov) { ov = document.createElement('div'); ov.id = 'cvViewer'; document.body.appendChild(ov); }
+    ov.innerHTML = '<div class="cv-vh"><button type="button" class="btn sm" data-cvb="vfecha">✕ Fechar</button>' + (a.tipo === 'pdf' ? '<button type="button" class="btn sm" data-cvb="vabre">Abrir em tela cheia</button>' : '') + '</div><div class="cv-vb">' + (a.tipo === 'pdf' ? '<iframe src="' + a.data + '" title="Lista da cliente"></iframe>' : '<img src="' + a.data + '" alt="Lista da cliente">') + '</div>';
+    ov.hidden = false; ov.dataset.aid = aid;
+  }
+  $('#v-conv').addEventListener('click', async function (e) {
+    const t = e.target.closest('button'); if (!t) return; const ds = t.dataset;
+    if (ds.cvabrir) { cvAbre(ds.cvabrir); return; }
+    if (ds.cvf) { CV.f = ds.cvf; cvRender(); return; }
+    if (ds.cvarq) { cvVeArq(ds.cvarq); return; }
+    if (ds.cvrem) { if (!confirm('Remover este nome da lista?')) return; const id = ds.cvrem; CV.d.lista = CV.d.lista.filter(function (p) { return p.id !== id; }); const ex = CV.d.extra[id]; if (ex) delete CV.d.extra[id]; try { if (ex) await QE.db.convSet(CV.cur, CV.d); else await QE.db.convUpd(CV.cur, { lista: CV.d.lista }); } catch (er) { toast('Não consegui salvar.', true); } cvAtualizaTela(); return; }
+    if (ds.cvarqdel) { if (!confirm('Excluir este arquivo?')) return; CV.d.arq = (CV.d.arq || []).filter(function (a) { return a.id !== ds.cvarqdel; }); try { await QE.db.convUpd(CV.cur, { arq: CV.d.arq }); await QE.db.convArqDel(ds.cvarqdel); delete CV.arq[ds.cvarqdel]; } catch (er) { toast('Não consegui excluir.', true); } cvRender(); return; }
+    const b = ds.cvb; if (!b) return;
+    if (b === 'init') { cvInit(); return; }
+    if (b === 'voltar') { clearInterval(CV.t); CV.cur = null; CV.d = null; cvInit(); return; }
+    if (b === 'atualiza') { await cvPoll(); try { const n = await QE.db.convGet(CV.cur); if (n) { n.ok = n.ok || {}; n.extra = n.extra || {}; n.lista = n.lista || []; CV.d = n; cvAtualizaTela(); toast('Lista atualizada.'); } } catch (er) { toast('Sem conexão agora.', true); } return; }
+    if (b === 'ger') { CV.ger = !CV.ger; cvRender(); return; }
+    if (b === 'vfecha') { $('#cvViewer').hidden = true; return; }
+    if (b === 'vabre') { const a = CV.arq[$('#cvViewer').dataset.aid]; if (a) { const bl = fetch(a.data).then(function (r) { return r.blob(); }).then(function (bb) { window.open(URL.createObjectURL(bb), '_blank'); }); } return; }
+    if (b === 'criar') {
+      const ev = $('#cvNovoEv').value; if (!ev) return toast('Escolha o evento.', true);
+      let nome, data, evId = '', id;
+      if (ev === '__outro') { nome = $('#cvNovoNome').value.trim(); data = $('#cvNovoData').value; if (!nome) return toast('Digite o nome do evento.', true); id = cvId(); }
+      else { const x = lista.find(function (y) { return y.id === ev; }); nome = esNomeEv(x); data = x.dataEvento || ''; evId = x.id; id = x.id; }
+      const d = { nome: nome, data: data, evId: evId, lista: [], ok: {}, extra: {}, arq: [], criadoEm: Date.now() };
+      try { await QE.db.convSet(id, d); } catch (er) { return toast('Não consegui criar (' + (er.code || er.message) + ').', true); }
+      CV.docs.push(Object.assign({ id: id }, d)); await cvAbre(id); CV.ger = true; cvRender(); return;
+    }
+    if (b === 'extra') {
+      const n = $('#cvExtra').value.trim(); if (!n) return toast('Digite o nome.', true);
+      const gid = cvId(); CV.d.extra[gid] = { n: n }; CV.d.ok[gid] = true; cvAtualizaTela(); $('#cvExtra').value = ''; CV.pend++;
+      try { await QE.db.convExtra(CV.cur, gid, n); toast('Adicionado e marcado presente.'); } catch (er) { toast('Não consegui salvar (' + (er.code || er.message) + ').', true); } finally { CV.pend--; } return;
+    }
+    if (b === 'nomes') {
+      const linhas = ($('#cvNomes').value || '').split(/\r?\n/).map(function (l) { return l.replace(/^\s*[-•*\d.)]+\s*/, '').trim(); }).filter(Boolean), ja = {}; cvPessoas(CV.d).forEach(function (p) { ja[esNz(p.n)] = 1; });
+      let n = 0, rep2 = 0; linhas.forEach(function (l) { const k = esNz(l); if (ja[k]) { rep2++; return; } ja[k] = 1; CV.d.lista.push({ id: cvId(), n: l }); n++; });
+      if (!n) return toast(rep2 ? 'Todos esses nomes já estavam na lista.' : 'Digite pelo menos um nome.', true);
+      try { await QE.db.convUpd(CV.cur, { lista: CV.d.lista }); } catch (er) { return toast('Não consegui salvar (' + (er.code || er.message) + ').', true); }
+      $('#cvNomes').value = ''; cvRender(); toast(n + ' nome(s) adicionado(s)' + (rep2 ? ', ' + rep2 + ' repetido(s) ignorado(s)' : '') + '.'); return;
+    }
+    if (b === 'zera') { if (!confirm('Desmarcar todos os presentes?')) return; CV.d.ok = {}; try { await QE.db.convUpd(CV.cur, { ok: {}, upd: Date.now() }); } catch (er) { toast('Não consegui salvar.', true); } cvRender(); return; }
+    if (b === 'excluir') { if (!confirm('Excluir esta lista de convidados e os arquivos dela? Não dá para desfazer.')) return; try { await QE.db.convDel(CV.cur, (CV.d.arq || []).map(function (a) { return a.id; })); } catch (er) { return toast('Não consegui excluir.', true); } CV.docs = CV.docs.filter(function (y) { return y.id !== CV.cur; }); clearInterval(CV.t); CV.cur = null; CV.d = null; cvRender(); return; }
+  });
+  $('#v-conv').addEventListener('change', async function (e) {
+    const t = e.target, ds = t.dataset;
+    if (t.id === 'cvNovoEv') { $('#cvNovoNomeW').hidden = $('#cvNovoDataW').hidden = t.value !== '__outro'; return; }
+    if (ds.cvok) {
+      const id = ds.cvok, v = t.checked; CV.d.ok[id] = v; const lb = t.closest('.cv-r'); if (lb) lb.classList.toggle('on', v); const pl = $('#cvPlacar'); if (pl) pl.innerHTML = cvPlacar(); if (CV.f !== 'todos') { const ln = $('#cvLinhas'); setTimeout(function () { ln.innerHTML = cvLinhas(); }, 250); } CV.pend++;
+      try { await QE.db.convOk(CV.cur, id, v); } catch (er) { CV.d.ok[id] = !v; cvAtualizaTela(); toast('Não consegui salvar a marcação (' + (er.code || er.message) + '). Confira a conexão.', true); } finally { CV.pend--; } return;
+    }
+    if (t.id === 'cvFile' && t.files && t.files[0]) {
+      const f = t.files[0]; $('#cvSt').textContent = 'Enviando arquivo…';
+      try { const r = await cvArqComprime(f), aid = CV.cur + '_' + cvId(); await QE.db.convArqSet(aid, { tipo: r.tipo, nome: f.name, data: r.data, em: Date.now() }); CV.d.arq = (CV.d.arq || []).concat([{ id: aid, tipo: r.tipo, nome: f.name }]); await QE.db.convUpd(CV.cur, { arq: CV.d.arq }); CV.arq[aid] = { tipo: r.tipo, nome: f.name, data: r.data }; toast('Arquivo salvo.'); cvRender(); }
+      catch (er) { toast('Não consegui enviar: ' + (er.message || er), true); } finally { $('#cvSt').textContent = ''; } return;
+    }
+  });
+  $('#v-conv').addEventListener('input', function (e) { if (e.target.id === 'cvBusca') { CV.q = e.target.value; const ln = $('#cvLinhas'); if (ln) ln.innerHTML = cvLinhas(); } });
+  document.body.addEventListener('click', function (e) { const t = e.target.closest('#cvViewer button'); if (!t) return; const b = t.dataset.cvb; if (b === 'vfecha') $('#cvViewer').hidden = true; if (b === 'vabre') { const a = CV.arq[$('#cvViewer').dataset.aid]; if (a) fetch(a.data).then(function (r) { return r.blob(); }).then(function (bb) { window.open(URL.createObjectURL(bb), '_blank'); }); } });
+
   /* ---------- Navegação ---------- */
   function view(v) {
-    ['lista', 'edit', 'disp', 'tab', 'fotos', 'kanban', 'forn', 'fin', 'vis', 'contrato', 'obras', 'menus', 'deco','bar','escala'].forEach(function (n) { $('#v-' + n).hidden = n !== v; });
+    ['lista', 'edit', 'disp', 'tab', 'fotos', 'kanban', 'forn', 'fin', 'vis', 'contrato', 'obras', 'menus', 'deco','bar','escala','conv'].forEach(function (n) { $('#v-' + n).hidden = n !== v; });
     $$('#tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === (v === 'edit' ? 'lista' : v)); });
     if (v === 'disp') renderDisp();
     if (v === 'tab') renderTab();
@@ -3093,6 +3302,7 @@ details.box > .in { grid-template-columns: minmax(0, 1fr); } .in > * { min-width
     if (v === 'obras') { if (OB.carregado) obRender(); else obCarrega(); }
     if (v === 'bar') { if (BG.d && BG.ok) bgRender(); else bgCarrega(); }
     if (v === 'escala') { if (ES.c && ES.ok) esRender(); else esCarrega(); }
+    if (v === 'conv') cvInit();
     window.scrollTo(0, 0);
   }
   $('#tabs').addEventListener('click', function (e) {
@@ -5455,9 +5665,12 @@ details.box > .in { grid-template-columns: minmax(0, 1fr); } .in > * { min-width
         return '<button type="button" class="es-ev" data-esabrir="' + esc(x.id) + '"><span class="d"><b>' + dm.d + '</b><small>' + dm.m + '</small></span><span class="n"><b>' + esc(esNomeEv(x)) + '</b><small>' + esc(esDow(x.dataEvento)) + (j[0] ? ' · ' + j[0] + ' às ' + j[1] : '') + ' · ' + (bgQtdProp(x) || '?') + ' pessoas</small></span><span class="st ' + cls + '">' + (n.t ? n.p + '/' + n.t : 'sem escala') + '</span></button>';
       }).join('') + '</div>' : '<p class="hint">Nenhum evento ' + (q ? 'encontrado' : 'ganho / em contrato' + (ES.pass ? '' : ' daqui para frente')) + '.</p>');
   }
+  const esVal = function (v) { if (typeof v === 'number') return v; v = String(v || '').replace(/[^\d.,]/g, ''); if (!v) return 0; if (v.indexOf(',') >= 0) v = v.replace(/\./g, '').replace(',', '.'); return parseFloat(v) || 0; };
+  const esDiaVal = function (ls) { return ls.reduce(function (t, l) { return t + esVal(l.valor); }, 0); };
+  function esCustoTxt(x) { const ls = esEscala(x).linhas.filter(function (l) { return l.nome; }); const t = esDiaVal(ls), p = esDiaVal(ls.filter(function (l) { return l.pago; })); return t ? 'Pagamentos desta escala: ' + QE.brl(t) + ' · pagos ' + QE.brl(p) + ' · falta pagar ' + QE.brl(t - p) : 'Pagamentos: toque em “R$” embaixo do nome de cada pessoa para informar o valor.'; }
   function esLinhaHTML(x, l) {
     const w = esConflito(x, l);
-    return '<div class="es-ln" data-esl="' + l.id + '"><input list="esFunc" data-esf="funcao" value="' + esc(l.funcao) + '" placeholder="Função" autocomplete="off" aria-label="Função"><input list="esPess" data-esf="nome" value="' + esc(l.nome) + '" placeholder="Nome" autocomplete="off" aria-label="Nome"><input type="time" data-esf="ini" value="' + esc(l.ini || '') + '" aria-label="Início"><input type="time" data-esf="fim" value="' + esc(l.fim || '') + '" aria-label="Fim"><button type="button" class="bg-x" data-esdel="' + l.id + '" aria-label="Remover linha">✕</button><small class="es-w">' + esc(w) + '</small>' + esMais(x, l) + '</div>';
+    return '<div class="es-ln" data-esl="' + l.id + '"><input list="esFunc" data-esf="funcao" value="' + esc(l.funcao) + '" placeholder="Função" autocomplete="off" aria-label="Função"><input list="esPess" data-esf="nome" value="' + esc(l.nome) + '" placeholder="Nome" autocomplete="off" aria-label="Nome"><input type="time" data-esf="ini" value="' + esc(l.ini || '') + '" aria-label="Início"><input type="time" data-esf="fim" value="' + esc(l.fim || '') + '" aria-label="Fim"><button type="button" class="bg-x" data-esdel="' + l.id + '" aria-label="Remover linha">✕</button><small class="es-w">' + esc(w) + '</small>' + (String(l.nome || '').trim() ? '<div class="es-pg"><span>R$</span><input inputmode="decimal" data-esf="valor" value="' + esc(l.valor || '') + '" placeholder="valor a pagar" aria-label="Valor a pagar"><label><input type="checkbox" data-esf="pago"' + (l.pago ? ' checked' : '') + '> pago</label></div>' : '') + esMais(x, l) + '</div>';
   }
   function esMais(x, l) {
     const outras = esEscala(x).linhas.filter(function (y) { return y.id !== l.id && l.nome && esNz(y.nome) === esNz(l.nome); });
@@ -5472,12 +5685,39 @@ details.box > .in { grid-template-columns: minmax(0, 1fr); } .in > * { min-width
     return '<button type="button" class="btn ghost" data-esb="voltar">← Voltar aos eventos</button>' +
       '<div class="bg-card es-hd"><div class="es-hdd"><b>' + dm.d + '</b><small>' + dm.m + ' · ' + esc(esDow(x.dataEvento)) + '</small></div><div><b>' + esc(esNomeEv(x)) + '</b><small>' + (j[0] ? 'Evento das ' + j[0] + ' às ' + j[1] + ' · ' : '') + (bgQtdProp(x) || '?') + ' convidados</small><small id="esResumo">' + n.p + ' de ' + n.t + ' vagas preenchidas</small></div></div>' +
       '<div class="bg-card"><div class="f"><label>Padrão de escala' + (sug ? ' (sugerido pelos ' + (bgQtdProp(x) || '?') + ' convidados)' : '') + '</label><select id="esPadSel"><option value="">— escolha —</option>' + ES.c.padroes.map(function (p) { return '<option value="' + p.id + '"' + (p.id === sel ? ' selected' : '') + '>' + esc(p.nome) + ' (' + p.min + '–' + p.max + ')</option>'; }).join('') + '</select></div>' +
-      '<div class="bg-acts"><button type="button" class="btn sm pri" data-esb="aplicar">Aplicar padrão</button><button type="button" class="btn sm" data-esb="horarios">Horário do evento em todos</button><button type="button" class="btn sm ghost" data-esb="limpar">Limpar escala</button></div><p class="hint" style="margin:0">Aplicar só <b>acrescenta as vagas que faltam</b>; nada que você preencheu é apagado. Depois é só editar, remover ou acrescentar pessoas livremente.</p></div>' +
+      '<p class="es-custo" id="esCusto">' + esCustoTxt(x) + '</p><div class="bg-acts"><button type="button" class="btn sm pri" data-esb="aplicar">Aplicar padrão</button><button type="button" class="btn sm" data-esb="horarios">Horário do evento em todos</button><button type="button" class="btn sm ghost" data-esb="limpar">Limpar escala</button></div><button type="button" class="btn bg-big" data-esb="envtodos">📲 Enviar escala a todos os escalados</button>' + (ES.envAll === x.id ? esPainelEnvio(x) : '') + '<p class="hint" style="margin:0">Aplicar só <b>acrescenta as vagas que faltam</b>; nada que você preencheu é apagado. Depois é só editar, remover ou acrescentar pessoas livremente.</p></div>' +
       (secs.length ? secs.map(function (s) {
         const ls = e.linhas.filter(function (l) { return l.sec === s; });
         return '<div class="es-tb"><div class="bg-cat">' + esc(s) + ' <span class="es-cnt" data-escnt="' + esc(s) + '">' + ls.filter(function (l) { return l.nome; }).length + '/' + ls.length + '</span></div><div class="es-th"><span>Função</span><span>Nome</span><span>Início</span><span>Fim</span><span></span></div>' + ls.map(function (l) { return esLinhaHTML(x, l); }).join('') + '<button type="button" class="es-add" data-esadd="' + esc(s) + '">+ Adicionar linha</button></div>';
       }).join('') : '<p class="hint">Escala vazia. Aplique um padrão acima ou adicione uma seção.</p>') +
       '<div class="bg-card flat"><div class="f"><label>Adicionar seção a este evento</label><select id="esSecNova">' + livres.map(function (s) { return '<option>' + esc(s) + '</option>'; }).join('') + '<option value="__outra">Outra (digitar)…</option></select></div><button type="button" class="btn sm" data-esb="addsec">+ Adicionar seção</button></div>';
+  }
+  /* ---------- envio da escala a todos (sem PDF) ---------- */
+  function esPessoasEv(x) {
+    const m = {}, ord = []; esEscala(x).linhas.forEach(function (l) { const n = String(l.nome || '').trim(); if (!n) return; const k = esNz(n); if (!m[k]) { m[k] = { nome: n, k: k, ls: [] }; ord.push(m[k]); } m[k].ls.push(l); });
+    return ord;
+  }
+  function esMsgPessoa(x, pe, outros) {
+    const nome = pe.nome.split(/\s+/)[0] || pe.nome;
+    const blocos = (outros ? esAgrupa(esAtrib(pe.nome, false)) : [{ x: x, ls: pe.ls }]);
+    const dias = blocos.map(function (a) { return '• ' + QE.fmtData(a.x.dataEvento).slice(0, 5) + ' (' + esDow(a.x.dataEvento) + ') — ' + a.x.empresa + '\n' + a.ls.map(function (l) { return '   ' + (l.funcao || l.sec) + ': ' + (l.ini ? l.ini + ' às ' + l.fim : 'horário a combinar'); }).join('\n'); }).join('\n');
+    return 'Olá, ' + nome + '! Tudo bem? Aqui é da Quinta dos Esquilos. Segue a sua escala de serviço:\n\n' + dias + (ES.obsEnv && ES.obsEnv.trim() ? '\n\n' + ES.obsEnv.trim() : '') + '\n\nQualquer dúvida, é só chamar!';
+  }
+  function esTelDe(pe) { const p = esPessoa(pe.nome); return (p && p.tel) || (ES.telTmp && ES.telTmp[pe.k]) || ''; }
+  function esPainelEnvio(x) {
+    const ps = esPessoasEv(x); ES.env = ES.env || {};
+    if (!ps.length) return '<div class="bg-card"><p class="hint" style="margin:0">Ninguém escalado neste evento ainda.</p></div>';
+    const ok = ps.filter(function (p) { return ES.env[x.id + '|' + p.k]; }).length;
+    return '<div class="bg-card es-env"><div class="bg-h"><h3>Enviar escala (' + ok + '/' + ps.length + ' enviadas)</h3><button type="button" class="btn sm ghost" data-esb="envfecha">Fechar</button></div>' +
+      '<p class="hint" style="margin:0 0 8px">Cada pessoa recebe a mensagem padrão, sem PDF, só com os dias e horários dela. O WhatsApp abre uma conversa por vez: toque em “Enviar” na linha de cada pessoa.</p>' +
+      '<label class="chk" style="margin:0 0 8px"><input type="checkbox" id="eevOutros"' + (ES.envOutros ? ' checked' : '') + '> incluir também os outros dias à frente de cada pessoa</label>' +
+      '<div class="f"><label>Observação para todos (opcional)</label><textarea id="eevObs" rows="2" placeholder="Ex.: chegar 30 min antes, uniforme preto…">' + esc(ES.obsEnv || '') + '</textarea></div>' +
+      ps.map(function (pe) {
+        const tel = esTelDe(pe), feito = ES.env[x.id + '|' + pe.k];
+        return '<div class="es-ev' + (feito ? ' ok' : '') + '"><div class="i"><b>' + esc(pe.nome) + '</b><small>' + esc(pe.ls.map(function (l) { return (l.funcao || l.sec) + (l.ini ? ' ' + l.ini + '–' + l.fim : ''); }).join(' · ')) + '</small></div>' +
+          '<input class="es-tel" inputmode="tel" data-eevtel="' + esc(pe.k) + '" value="' + esc(tel) + '" placeholder="(11) 99999-9999" aria-label="WhatsApp de ' + esc(pe.nome) + '">' +
+          '<button type="button" class="btn sm' + (feito ? '' : ' pri') + '" data-esb="envwa:' + esc(pe.k) + '">' + (feito ? '✓ Enviada · de novo' : 'Enviar') + '</button></div>';
+      }).join('') + '</div>';
   }
   function esVMassa() {
     const m = ES.massa, q = esNz(m.nome), evs = esEventos().filter(esProx).sort(porDataEv);
@@ -5486,6 +5726,7 @@ details.box > .in { grid-template-columns: minmax(0, 1fr); } .in > * { min-width
       '<label class="es-lbl">Função e seção' + (m.roles.length > 1 ? ' (a pessoa fará ' + m.roles.length + ')' : '') + '</label>' + m.roles.map(function (r, ix) {
         return '<div class="es-mr"><div class="bg-g2"><div class="f"><select data-esmr="' + ix + ':sec">' + ES.c.secoes.map(function (z) { return '<option' + ((r.sec || ES.c.secoes[0]) === z ? ' selected' : '') + '>' + esc(z) + '</option>'; }).join('') + '</select></div><div class="f"><input list="esFunc" data-esmr="' + ix + ':funcao" value="' + esc(r.funcao) + '" placeholder="Função (ex.: Garçom)" autocomplete="off"></div></div><div class="es-mh"><small>Horário só desta função (opcional):</small><input type="time" data-esmr="' + ix + ':ini" value="' + esc(r.ini) + '"><span>às</span><input type="time" data-esmr="' + ix + ':fim" value="' + esc(r.fim) + '">' + (m.roles.length > 1 ? '<button type="button" class="bg-x" data-esmrdel="' + ix + '" aria-label="Remover esta função">✕</button>' : '') + '</div></div>';
       }).join('') + '<button type="button" class="btn sm" data-esb="mrmais" style="margin-bottom:10px">＋ outra função / seção para esta pessoa</button>' +
+      '<div class="f"><label>Pagamento por dia (R$) — opcional</label><input id="esmValor" inputmode="decimal" value="' + esc(m.valor || '') + '" placeholder="Ex.: 150,00 — o mesmo valor em cada dia marcado"></div>' +
       '<div class="f"><label>Horário do serviço</label><select id="esmModo"><option value="evento"' + (m.modo === 'evento' ? ' selected' : '') + '>O mesmo horário de cada evento</option><option value="custom"' + (m.modo === 'custom' ? ' selected' : '') + '>Um horário fixo para todos</option></select></div>' +
       (m.modo === 'custom' ? '<div class="es-ln" style="grid-template-columns:1fr"><div class="f3"><input type="time" id="esmIni" value="' + esc(m.ini) + '"><span>às</span><input type="time" id="esmFim" value="' + esc(m.fim) + '"></div></div>' : '') + '</div>' +
       '<div class="bg-h"><h3>Dias disponíveis (' + evs.filter(function (x) { return ES.selM[x.id]; }).length + ' marcados)</h3><span><button type="button" class="btn sm ghost" data-esb="mtodos">Todos</button> <button type="button" class="btn sm ghost" data-esb="mnenhum">Nenhum</button></span></div>' +
@@ -5524,9 +5765,24 @@ details.box > .in { grid-template-columns: minmax(0, 1fr); } .in > * { min-width
       const dm = esDM(a.x.dataEvento);
       return '<label class="bg-sel"><input type="checkbox" data-eeinc="' + esc(a.k) + '"' + (ES.incl[a.k] !== false ? ' checked' : '') + '><span><b>' + dm.d + ' ' + dm.m + ' (' + esc(esDow(a.x.dataEvento)) + ') · ' + esc(a.x.empresa) + '</b><small>' + esc(a.l.funcao || 'sem função') + ' · ' + esc(a.l.sec) + ' · ' + (a.l.ini ? a.l.ini + ' às ' + a.l.fim : 'sem horário') + '</small></span></label>';
     }).join('') + '</div>' +
+      esPainelPag(as) +
       '<div class="bg-card"><div class="f"><label>WhatsApp de ' + esc(ES.pessoa.split(' ')[0]) + '</label><input id="eeTel" inputmode="tel" value="' + esc((p && p.tel) || '') + '" placeholder="(11) 99999-9999"></div><div class="f"><label>Observação no PDF (opcional)</label><textarea id="eeObs" rows="2" placeholder="Ex.: chegar 30 min antes, uniforme preto…">' + esc(ES.obs) + '</textarea></div>' +
       '<button type="button" class="btn pri bg-big" data-esb="enviar">Gerar PDF e enviar</button><button type="button" class="btn bg-big" data-esb="baixar" style="margin-top:0">Só baixar o PDF</button></div>';
     return h;
+  }
+  function esPagTotais(as) { const ls = as.map(function (a) { return a.l; }); const t = esDiaVal(ls), p = esDiaVal(ls.filter(function (l) { return l.pago; })); return 'Total: ' + QE.brl(t) + ' · pago ' + QE.brl(p) + ' · falta ' + QE.brl(t - p); }
+  function esPainelPag(as) {
+    const g = esAgrupa(as);
+    return '<div class="bg-card"><h3>Pagamento de ' + esc(ES.pessoa.split(' ')[0]) + '</h3><p class="hint" style="margin-top:0">Valor por dia de serviço (soma das funções da pessoa naquele dia). Não vai na mensagem nem no PDF.</p>' +
+      '<div class="bg-g2"><div class="f"><label>Mesmo valor em todos os dias abaixo</label><input id="eePvAll" inputmode="decimal" placeholder="Ex.: 150,00"></div><div class="f"><label>&nbsp;</label><button type="button" class="btn sm pri" data-esb="pvall">Aplicar a todos</button></div></div>' +
+      g.map(function (a) {
+        const dm = esDM(a.x.dataEvento), tot = esDiaVal(a.ls), pago = a.ls.every(function (l) { return l.pago; });
+        return '<div class="es-pv"><div><b>' + dm.d + ' ' + dm.m + ' · ' + esc(a.x.empresa) + '</b><small>' + esc(a.ls.map(function (l) { return l.funcao || l.sec; }).join(' + ')) + '</small></div><input type="text" inputmode="decimal" data-eepv="' + esc(a.x.id) + '" value="' + (tot ? esc(String(tot).replace('.', ',')) : '') + '" placeholder="R$" aria-label="Valor do dia"><label><input type="checkbox" data-eepg="' + esc(a.x.id) + '"' + (pago ? ' checked' : '') + '> pago</label></div>';
+      }).join('') + '<p class="es-custo" id="eePvTot" style="margin-bottom:0"><b>' + esPagTotais(as) + '</b></p></div>';
+  }
+  function esPvSet(xid, valor) {
+    const x = lista.find(function (y) { return y.id === xid; }); if (!x) return;
+    const ls = esEscala(x).linhas.filter(function (l) { return esNz(l.nome) === esNz(ES.pessoa); }); ls.forEach(function (l, i) { l.valor = i === 0 ? valor : ''; }); esSalvaEv(x);
   }
   function esVPadroes() {
     const sc = ES.c.secoes;
@@ -5588,12 +5844,16 @@ details.box > .in { grid-template-columns: minmax(0, 1fr); } .in > * { min-width
   $('#v-escala').addEventListener('input', function (e) {
     const t = e.target, ds = t.dataset;
     if (t.id === 'esBusca') { ES.q = t.value; const tmp = document.createElement('div'); tmp.innerHTML = esVEventos(); const n = tmp.querySelector('#esLista'), o = $('#esLista'); if (o && n) o.innerHTML = n.innerHTML; else esRender(); const f = $('#esBusca'); return; }
-    if (ds.esf) { const r = esLinhaDe(t); if (!r.l) return; r.l[ds.esf] = t.value; esSalvaEv(r.x); if (ds.esf === 'ini' || ds.esf === 'fim') esAtualizaAvisos(); return; }
-    if (t.id === 'esmNome') { ES.massa.nome = t.value; return; } if (ds.esmr) {
+    if (ds.esf) { const r = esLinhaDe(t); if (!r.l) return; r.l[ds.esf] = t.type === 'checkbox' ? t.checked : t.value; esSalvaEv(r.x); if (ds.esf === 'valor' || ds.esf === 'pago') { const cu = $('#esCusto'); if (cu) cu.textContent = esCustoTxt(r.x); return; } if (ds.esf === 'ini' || ds.esf === 'fim') esAtualizaAvisos(); return; }
+    if (t.id === 'esmValor') { ES.massa.valor = t.value; return; } if (t.id === 'esmNome') { ES.massa.nome = t.value; return; } if (ds.esmr) {
       const q = ds.esmr.split(':'), r = ES.massa.roles[+q[0]]; r[q[1]] = t.value;
       if (q[1] === 'funcao' && !r.secManual) { const nz = esNz(t.value), hit = ES.c.padroes.reduce(function (a2, p) { return a2 || p.itens.find(function (i) { return esNz(i.funcao) === nz; }); }, null); if (hit && ES.c.secoes.indexOf(hit.sec) >= 0) { r.sec = hit.sec; const sel = document.querySelector('[data-esmr="' + q[0] + ':sec"]'); if (sel) sel.value = hit.sec; } }
       if (q[1] === 'sec') r.secManual = true; return;
     } if (t.id === 'esmIni') { ES.massa.ini = t.value; return; } if (t.id === 'esmFim') { ES.massa.fim = t.value; return; }
+    if (ds.eevtel) { t.value = QE.maskTel(t.value); const k = ds.eevtel, p = ES.c.pessoas.find(function (y) { return esNz(y.nome) === k; }); if (p) { p.tel = t.value; esSalvaCfg(); } else { ES.telTmp = ES.telTmp || {}; ES.telTmp[k] = t.value; } return; }
+    if (t.id === 'eevObs') { ES.obsEnv = t.value; return; }
+    if (ds.eepv) { t.value = t.value.replace(/[^\d.,]/g, ''); esPvSet(ds.eepv, t.value); const el = $('#eePvTot'); if (el) el.innerHTML = '<b>' + esPagTotais(esAtrib(ES.pessoa, ES.passP)) + '</b>'; return; }
+    if (ds.eepg) { const x = lista.find(function (y) { return y.id === ds.eepg; }); if (!x) return; esEscala(x).linhas.forEach(function (l) { if (esNz(l.nome) === esNz(ES.pessoa)) l.pago = t.checked; }); esSalvaEv(x); const el = $('#eePvTot'); if (el) el.innerHTML = '<b>' + esPagTotais(esAtrib(ES.pessoa, ES.passP)) + '</b>'; return; }
     if (t.id === 'eeTel') { t.value = QE.maskTel(t.value); return; } if (t.id === 'eeObs') { ES.obs = t.value; return; }
     if (ds.esp) { const q = ds.esp.split(':'), p = ES.c.pessoas.find(function (y) { return y.id === q[1]; }); if (!p) return; if (q[0] === 'tel') t.value = QE.maskTel(t.value); p[q[0]] = t.value; esSalvaCfg(); return; }
     if (t.id === 'espNovoTel') { t.value = QE.maskTel(t.value); return; }
@@ -5619,6 +5879,7 @@ details.box > .in { grid-template-columns: minmax(0, 1fr); } .in > * { min-width
     if (ds.esm !== undefined) { ES.selM[ds.esm] = t.checked; esRender(); return; }
     if (t.id === 'eePessoa') { ES.pessoa = t.value; ES.incl = {}; esRender(); return; }
     if (t.id === 'eePass') { ES.passP = t.checked; esRender(); return; }
+    if (t.id === 'eevOutros') { ES.envOutros = t.checked; return; }
     if (ds.eeinc !== undefined) { ES.incl[ds.eeinc] = t.checked; return; }
     if (ds.esp) { const q = ds.esp.split(':'), p = ES.c.pessoas.find(function (y) { return y.id === q[1]; }); if (p && q[0] === 'nome') { /* nome mudou: atualiza as escalas já montadas */ const ant = p._ant || null; } return; }
     if (ds.espi) { esRender(); return; }
@@ -5674,19 +5935,32 @@ details.box > .in { grid-template-columns: minmax(0, 1fr); } .in > * { min-width
       roles.forEach(function (r) { esFuncaoNova(r.funcao); }); let nv = 0, pre = 0, pul = 0;
       evs.forEach(function (y) {
         const e2 = esEscala(y), j = esJanela(y); let mexeu = false;
-        roles.forEach(function (r) {
-          if (e2.linhas.some(function (l) { return esNz(l.nome) === esNz(nomeFinal) && l.sec === r.sec && esNz(l.funcao) === esNz(r.funcao); })) { pul++; return; }
+        roles.forEach(function (r, ri) {
+          if (e2.linhas.some(function (l) { return esNz(l.nome) === esNz(nomeFinal) && l.sec === r.sec && esNz(l.funcao) === esNz(r.funcao); })) { pul++; if (m.valor && ri === 0) { const ex = e2.linhas.find(function (l) { return esNz(l.nome) === esNz(nomeFinal) && l.sec === r.sec && esNz(l.funcao) === esNz(r.funcao); }); if (ex) { ex.valor = m.valor; mexeu = true; } } return; }
           const ini = r.ini || (m.modo === 'custom' ? m.ini : j[0]), fim = r.ini ? r.fim : (m.modo === 'custom' ? m.fim : j[1]);
           const slot = e2.linhas.find(function (l) { return !String(l.nome || '').trim() && esNz(l.funcao) === esNz(r.funcao) && l.sec === r.sec; }) || e2.linhas.find(function (l) { return !String(l.nome || '').trim() && esNz(l.funcao) === esNz(r.funcao); });
-          if (slot) { slot.nome = nomeFinal; slot.ini = ini; slot.fim = fim; pre++; } else { e2.linhas.push({ id: esId(), sec: r.sec, funcao: r.funcao, nome: nomeFinal, ini: ini, fim: fim }); nv++; }
+          const val = (m.valor && ri === 0) ? m.valor : ''; if (slot) { slot.nome = nomeFinal; slot.ini = ini; slot.fim = fim; if (val) slot.valor = val; pre++; } else { e2.linhas.push({ id: esId(), sec: r.sec, funcao: r.funcao, nome: nomeFinal, ini: ini, fim: fim, valor: val }); nv++; }
           mexeu = true;
         });
         if (mexeu) esSalvaEv(y);
       });
-      ES.selM = {}; esRender(); toast(nomeFinal + ' escalada: ' + pre + ' vaga(s) aberta(s) preenchida(s), ' + nv + ' nova(s)' + (pul ? ', ' + pul + ' já existia(m) (pulada(s))' : '') + '.'); return;
+      ES.selM = {}; ES.massa.valor = ''; esRender(); toast(nomeFinal + ' escalada: ' + pre + ' vaga(s) aberta(s) preenchida(s), ' + nv + ' nova(s)' + (pul ? ', ' + pul + ' já existia(m) (pulada(s))' : '') + '.'); return;
     }
     if (b === 'pnova') { const nome = $('#espNovoNome').value.trim(); if (!nome) return toast('Digite o nome.', true); if (esPessoa(nome)) return toast('Essa pessoa já está na lista.', true); ES.c.pessoas.push({ id: esId(), nome: nome, tel: $('#espNovoTel').value.trim(), funcao: $('#espNovoFunc').value.trim() }); esFuncaoNova($('#espNovoFunc').value); esSalvaCfg(); esRender(); toast('Pessoa cadastrada.'); return; }
     if (b.indexOf('ver:') === 0) { const p = ES.c.pessoas.find(function (y) { return y.id === b.slice(4); }); if (p) { ES.pessoa = p.nome; ES.incl = {}; ES.sub = 'enviar'; esRender(); window.scrollTo(0, 0); } return; }
+    if (b === 'envtodos') { ES.envAll = ES.envAll === (x && x.id) ? null : (x && x.id); esRender(); setTimeout(function () { const el = document.querySelector('.es-env'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50); return; }
+    if (b === 'pvall') {
+      const v = ($('#eePvAll').value || '').trim(); if (!v) return toast('Digite o valor.', true);
+      esAgrupa(esAtrib(ES.pessoa, ES.passP)).forEach(function (a) { esPvSet(a.x.id, v); }); esRender(); toast('Valor aplicado a todos os dias.'); return;
+    }
+    if (b === 'envfecha') { ES.envAll = null; esRender(); return; }
+    if (b.indexOf('envwa:') === 0 && x) {
+      const k = b.slice(6), pe = esPessoasEv(x).find(function (p) { return p.k === k; }); if (!pe) return;
+      const tel = esTelDe(pe), fone = waNumero(tel); if (!fone || fone.length < 12) return toast('Informe o WhatsApp de ' + pe.nome.split(' ')[0] + ' (com DDD) e toque em Enviar de novo.', true);
+      ES.env = ES.env || {}; ES.env[x.id + '|' + k] = true;
+      window.open('https://wa.me/' + fone + '?text=' + encodeURIComponent(esMsgPessoa(x, pe, ES.envOutros)), '_blank', 'noopener');
+      esRender(); return;
+    }
     if (b === 'enviar') { esPdf(true); return; } if (b === 'baixar') { esPdf(false); return; }
     if (b === 'pnovo') { ES.c.padroes.push({ id: esId(), nome: 'Novo padrão', min: 0, max: 0, itens: [] }); esSalvaCfg(); esRender(); return; }
     if (b.indexOf('pitem:') === 0) { const p = ES.c.padroes.find(function (y) { return y.id === b.slice(6); }); if (p) { p.itens.push({ sec: ES.c.secoes[0] || '', funcao: '', qtd: 1 }); esSalvaCfg(); esRender(); } return; }
