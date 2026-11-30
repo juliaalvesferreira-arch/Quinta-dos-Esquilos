@@ -1030,13 +1030,50 @@ details.box > .in { grid-template-columns: minmax(0, 1fr); } .in > * { min-width
 .bg-par { flex: 1 1 100%; background: var(--paper); border-radius: 10px; padding: 10px; } .bg-par label { display: block; font-weight: 600; margin-bottom: 6px; } .bg-par label small { font-weight: 400; color: var(--taupe); } .bg-par2 { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; } .bg-par2 input { flex: 1; min-width: 0; min-height: 46px; font-size: 1.15rem; text-align: center; border: 1.5px solid var(--bark); border-radius: 10px; background: #fff; } .bg-par2 span { color: var(--taupe); } .bg-par .bg-acts { margin: 0; }
 .bg-it .buy b i { font-style: normal; font-weight: 400; color: var(--taupe); font-size: .85em; } .bg-it .buy { min-width: 74px; } .bg-it .buy small { font-size: .7rem; } .bg-bar { display: block; height: 4px; border-radius: 2px; background: #e8dfd2; margin-top: 4px; overflow: hidden; } .bg-bar span { display: block; height: 100%; background: var(--moss); }
 .bg-chips { display: flex; gap: 6px; overflow-x: auto; padding: 0 0 8px; margin: 0 0 6px; -webkit-overflow-scrolling: touch; } .bg-chips > span { flex: none; align-self: center; font-size: .8rem; color: var(--taupe); } .bg-chip { flex: none; padding: 8px 14px; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; font: inherit; font-size: .85rem; cursor: pointer; white-space: nowrap; } .bg-chip.on { background: var(--bark); border-color: var(--bark); color: #fff; }
-.es-env { border-color: var(--moss); } .es-ev { display: grid; grid-template-columns: 1fr auto; gap: 6px 8px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); } .es-ev .i b { display: block; } .es-ev .i small { display: block; color: var(--taupe); font-size: .78rem; } .es-ev .es-tel { grid-column: 1; min-width: 0; padding: 10px; border: 1.5px solid var(--line); border-radius: 10px; font: inherit; } .es-ev > .btn { grid-column: 2; grid-row: 1 / span 2; align-self: center; } .es-ev.ok .i b::after { content: ' ✓'; color: var(--moss); }
+.es-env { border-color: var(--moss); } .es-er { display: grid; grid-template-columns: 1fr auto; gap: 6px 8px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); } .es-er .i b { display: block; } .es-er .i small { display: block; color: var(--taupe); font-size: .78rem; } .es-er .es-tel { grid-column: 1; min-width: 0; padding: 10px; border: 1.5px solid var(--line); border-radius: 10px; font: inherit; } .es-er > .btn { grid-column: 2; grid-row: 1 / span 2; align-self: center; } .es-er.ok .i b::after { content: ' ✓'; color: var(--moss); }
 .cv-r { display: flex; align-items: center; gap: 12px; padding: 14px 12px; margin-bottom: 6px; background: #fff; border: 1.5px solid var(--line); border-radius: 12px; min-height: 54px; cursor: pointer; } .cv-r input { width: 26px; height: 26px; flex: none; accent-color: var(--moss); } .cv-r .cv-n { flex: 1; font-size: 1.02rem; } .cv-r .cv-n i { font-size: .75rem; color: var(--taupe); } .cv-r.on { background: #e9f0dd; border-color: var(--moss); } .cv-r.on .cv-n { color: #3f5a22; } .cv-r .bg-x { flex: none; }
 .cv-stick { position: sticky; top: 0; z-index: 5; background: var(--cream, #f5efe6); padding: 8px 0; } .cv-pl { background: #fff; border: 1.5px solid var(--line); border-radius: 14px; padding: 10px 14px; } .cv-big { display: flex; align-items: baseline; gap: 8px; } .cv-big b { font-size: 2.2rem; line-height: 1; } .cv-big span { color: var(--taupe); } .cv-sm { font-size: .85rem; color: var(--taupe); margin: 2px 0 6px; }
 .cv-ev { width: 100%; text-align: left; cursor: pointer; } #cvNomes { width: 100%; line-height: 1.5; box-sizing: border-box; font: inherit; padding: 10px; border: 1.5px solid var(--line); border-radius: 10px; } #cvBusca { width: 100%; box-sizing: border-box; padding: 12px; border: 1.5px solid var(--line); border-radius: 12px; font: inherit; }
 #cvViewer { position: fixed; inset: 0; z-index: 200; background: #1d1612f2; display: flex; flex-direction: column; } #cvViewer[hidden] { display: none; } .cv-vh { display: flex; gap: 8px; padding: 10px; } .cv-vb { flex: 1; overflow: auto; text-align: center; -webkit-overflow-scrolling: touch; } .cv-vb img { max-width: none; width: 100%; } .cv-vb iframe { width: 100%; height: 100%; border: 0; background: #fff; }
 #esSub { overflow-x: auto; } .cv-up { display: block; text-align: center; cursor: pointer; margin-top: 8px; }
+@media (min-width: 861px) { .bar { flex-wrap: nowrap; align-items: flex-start; } #tabs { flex: 1 1 0; min-width: 0; flex-wrap: wrap; overflow: visible; row-gap: 2px; } #tabs button { padding: 8px 11px; } }
+#tabs { scroll-behavior: smooth; }
 body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.html"] { display: none !important; }
+
+/* ===== Escala: abas e linhas redesenhadas ===== */
+.es-tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 0 0 6px; } .es-tabs button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 4px; background: #fff; border: 1.5px solid var(--line); border-radius: 14px; font: inherit; color: var(--bark); cursor: pointer; transition: transform .12s, box-shadow .12s; } .es-tabs button i { font-style: normal; font-size: 1.35rem; line-height: 1.1; } .es-tabs button span { font-size: .78rem; font-weight: 600; white-space: nowrap; } .es-tabs button:hover { border-color: var(--bark); } .es-tabs button.on { background: var(--bark); border-color: var(--bark); color: #fff; box-shadow: 0 4px 12px #3a2a1c33; }
+.es-desc { margin: 4px 2px 14px; color: var(--taupe); font-size: .9rem; min-height: 1.2em; }
+@media (max-width: 560px) { .es-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); } .es-tabs button { padding: 8px 2px; } }
+#esLista { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 10px; } #esLista .es-ev { margin: 0; display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px; border-left: 5px solid #cfc6b8; border-radius: 14px; } #esLista .es-ev.cheio { border-left-color: var(--moss); } #esLista .es-ev.parc { border-left-color: #d9a441; } #esLista .es-ev .d { width: 58px; } #esLista .es-ev .n b { display: block; font-size: 1rem; } #esLista .es-ev .st { text-align: center; line-height: 1.1; padding: 6px 12px; font-size: .95rem; } #esLista .es-ev .st small { display: block; font-size: .62rem; font-weight: 500; opacity: .8; }
+.es-pb2 { display: block; height: 6px; border-radius: 3px; background: #e8dfd2; margin-top: 7px; overflow: hidden; } .es-pb2 span { display: block; height: 100%; background: #cfc6b8; } .es-ev.cheio .es-pb2 span { background: var(--moss); } .es-ev.parc .es-pb2 span { background: #d9a441; }
+#v-escala .es-th, #v-escala .es-tb .es-ln { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) 84px 84px 104px 64px 30px; gap: 8px; padding: 6px 10px; }
+#v-escala .es-tb .es-ln { align-items: center; } #v-escala .es-tb .es-ln:hover { background: #faf6ef; }
+#v-escala .es-tb .es-ln > .c-f { grid-column: auto; } #v-escala .es-tb .es-ln input { min-height: 40px; font-size: 14px; padding: 4px 8px; }
+#v-escala .es-tb .es-ln input[type=time] { padding: 4px 4px; text-align: center; }
+#v-escala .es-ln .c-v { display: flex; align-items: center; gap: 4px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; padding-left: 8px; color: var(--taupe); font-size: .8rem; } #v-escala .es-ln .c-v input { border: 0 !important; min-height: 36px !important; padding-left: 2px !important; background: transparent; }
+#v-escala .es-ln .c-p { position: relative; display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 40px; border: 1.5px solid var(--line); border-radius: 8px; font-size: .78rem; color: var(--taupe); cursor: pointer; background: #fff; } #v-escala .es-ln .c-p input { position: absolute; opacity: 0; width: 0; min-height: 0; } #v-escala .es-ln .c-p.on { background: #e1ecd0; border-color: var(--moss); color: #3f5a22; font-weight: 700; } #v-escala .es-ln .c-p.on span::before { content: '✓ '; }
+#v-escala .es-tb .es-ln > .es-w, #v-escala .es-tb .es-ln > .es-i, #v-escala .es-tb .es-ln > .es-more, #v-escala .es-tb .es-ln > .es-dup { grid-column: 1 / -1; }
+@media (max-width: 640px) {
+  #v-escala .es-th { display: none; }
+  #v-escala .es-tb .es-ln { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.5fr) 58px 28px; gap: 6px; padding: 8px 8px 10px; }
+  #v-escala .es-tb .es-ln > .c-f { grid-column: 1 / 3; } #v-escala .es-tb .es-ln > .c-n { grid-column: 3 / 6; }
+  #v-escala .es-ln .c-p span { font-size: .7rem; }
+  #v-escala .es-tb .es-ln input { font-size: 13.5px; }
+}
+.es-er { display: grid; grid-template-columns: 1fr auto; gap: 6px 8px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+
+/* ===== Desktop: telas centralizadas, em colunas ===== */
+#v-bar, #v-escala { max-width: 1120px; margin-left: auto; margin-right: auto; } #v-conv { max-width: 1120px; margin-left: auto; margin-right: auto; }
+@media (min-width: 1000px) {
+  .es-top { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(0, 1.7fr); gap: 14px; align-items: start; } .es-top > .bg-card { margin-bottom: 14px; }
+  .es-pgrid { display: grid; grid-template-columns: minmax(320px, 400px) minmax(0, 1fr); gap: 16px; align-items: start; } .es-pgl { position: sticky; top: 130px; max-height: calc(100vh - 150px); overflow: auto; }
+  .cv-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); gap: 18px; align-items: start; } .cv-side { position: sticky; top: 130px; } .cv-stick { top: 96px; }
+  #cvLinhas { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+  #v-conv > #cvCorpo > .cv-ev, #cvCorpo .cv-ev { max-width: 100%; }
+  #v-bar .bg-lista, #v-bar #bgCorpo { max-width: none; }
+}
+@media (min-width: 700px) { #bgSub { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; width: auto; max-width: 780px; } #bgSub button { border-radius: 14px !important; margin: 0 !important; padding: 10px 4px !important; font-size: .78rem !important; font-weight: 600; flex: none; } #bgSub button i { font-style: normal; font-size: 1.35rem; line-height: 1.1; } #bgSub button.on { box-shadow: 0 4px 12px #3a2a1c33; } #v-escala .es-tabs { max-width: 780px; } }
+.es-pgr .bg-card.es-env { margin-top: 0; } .es-pgl .bg-chips { flex-wrap: wrap; overflow: visible; }
 /* gestão bar — refinamento mobile */
 #bgSub { display: flex; width: 100%; } #bgSub button { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 7px 2px; font-size: .72rem; line-height: 1.15; } #bgSub button i { font-style: normal; font-size: 1.15rem; line-height: 1.1; }
 .bg-dica { margin: 0 0 12px; color: var(--taupe); font-size: .86rem; line-height: 1.4; } .bg-dica:empty { display: none; }
@@ -1362,7 +1399,7 @@ body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.ht
 
     <section id="v-escala" class="view" hidden>
       <div class="head"><h2>Escala</h2><span id="esSt" class="hint"></span></div>
-      <div class="seg" id="esSub" style="margin-bottom:12px"><button type="button" data-es="eventos" class="on">Eventos</button><button type="button" data-es="massa">Em massa</button><button type="button" data-es="pessoas">Pessoas</button><button type="button" data-es="enviar">Enviar</button><button type="button" data-es="pag">Pagamentos</button><button type="button" data-es="padroes">Padrões</button></div>
+      <nav class="es-tabs" id="esSub"><button type="button" data-es="eventos" class="on"><i>📅</i><span>Eventos</span></button><button type="button" data-es="massa"><i>👥</i><span>Em massa</span></button><button type="button" data-es="pessoas"><i>🧑‍🍳</i><span>Pessoas</span></button><button type="button" data-es="enviar"><i>📲</i><span>Enviar</span></button><button type="button" data-es="pag"><i>💰</i><span>Pagamentos</span></button><button type="button" data-es="padroes"><i>⚙️</i><span>Padrões</span></button></nav><p class="es-desc" id="esDesc"></p>
       <div id="esCorpo"></div>
     </section>
 
@@ -3182,23 +3219,23 @@ body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.ht
   }
   function cvVDetalhe() {
     const d = CV.d, dm = esDM(d.data), arqs = d.arq || [];
-    let h = '<button type="button" class="btn ghost" data-cvb="voltar">← Todas as listas</button><div class="bg-card"><b>' + esc(d.nome) + '</b><small style="display:block;color:var(--taupe)">' + (d.data ? dm.d + ' ' + dm.m + ' · ' + esc(esDow(d.data)) : '') + '</small></div>' +
+    let h = '<button type="button" class="btn ghost" data-cvb="voltar">← Todas as listas</button><div class="bg-card"><b>' + esc(d.nome) + '</b><small style="display:block;color:var(--taupe)">' + (d.data ? dm.d + ' ' + dm.m + ' · ' + esc(esDow(d.data)) : '') + '</small></div><div class="cv-grid"><div class="cv-main">' +
       '<div class="cv-stick" id="cvPlacar">' + cvPlacar() + '</div>' +
       (arqs.length ? '<div class="bg-acts">' + arqs.map(function (a, i) { return '<button type="button" class="btn sm" data-cvarq="' + esc(a.id) + '">📄 Ver ' + esc(a.nome || ('arquivo ' + (i + 1))) + '</button>'; }).join('') + '</div>' : '') +
       '<div class="f"><input id="cvBusca" type="search" placeholder="🔍 Buscar nome…" value="' + esc(CV.q) + '" autocomplete="off"></div>' +
       '<div class="bg-chips">' + [['todos', 'Todos'], ['faltam', 'Faltam'], ['presentes', 'Presentes']].map(function (f) { return '<button type="button" class="bg-chip' + (CV.f === f[0] ? ' on' : '') + '" data-cvf="' + f[0] + '">' + f[1] + '</button>'; }).join('') + '<button type="button" class="bg-chip" data-cvb="atualiza">↻ Atualizar</button></div>' +
       '<div id="cvLinhas">' + cvLinhas() + '</div>' +
-      '<div class="bg-card"><div class="f"><label>Chegou alguém que não está na lista?</label><input id="cvExtra" placeholder="Nome" autocomplete="off"></div><button type="button" class="btn sm" data-cvb="extra">＋ Adicionar e marcar presente</button></div>';
+      '<div class="bg-card"><div class="f"><label>Chegou alguém que não está na lista?</label><input id="cvExtra" placeholder="Nome" autocomplete="off"></div><button type="button" class="btn sm" data-cvb="extra">＋ Adicionar e marcar presente</button></div></div><div class="cv-side">';
     h += '<button type="button" class="btn bg-big" data-cvb="ger">' + (CV.ger ? 'Fechar gerenciamento' : '✎ Gerenciar lista (enviar arquivo, nomes)') + '</button>';
     if (CV.ger) {
-      h += '<div class="bg-card"><h3>1. Envie a lista da cliente</h3><p class="hint" style="margin-top:0">Foto (da galeria ou câmera) ou PDF. O app lê os nomes sozinho e você só confere. Lista escrita à mão pode sair com erros: por isso você revisa antes de adicionar.</p>' +
+      h += '<div class="bg-card"><h3>1. Envie a lista da cliente</h3><p class="hint" style="margin-top:0">Foto (da galeria ou câmera) ou PDF; se a lista tiver mais de uma imagem, escolha todas de uma vez (ou envie uma de cada vez, os nomes se somam). O app lê os nomes sozinho e você só confere. Lista escrita à mão pode sair com erros: por isso você revisa antes de adicionar.</p>' +
         arqs.map(function (a) { return '<div class="bg-row"><div class="n">📄 ' + esc(a.nome) + '</div><button type="button" class="btn sm ghost" data-cvarqdel="' + esc(a.id) + '">🗑</button></div>'; }).join('') +
-        '<label class="btn pri bg-big cv-up" for="cvFile">📷 Escolher foto ou PDF</label><input type="file" id="cvFile" accept="image/*,application/pdf" hidden><p class="hint" id="cvOcr" style="margin:6px 0 0"></p></div>';
+        '<label class="btn pri bg-big cv-up" for="cvFile">📷 Escolher foto(s) ou PDF</label><input type="file" id="cvFile" accept="image/*,application/pdf" multiple hidden><p class="hint" id="cvOcr" style="margin:6px 0 0"></p></div>';
       if (CV.rasc !== null) h += '<div class="bg-card es-env"><h3>2. Confira os nomes lidos</h3><p class="hint" style="margin-top:0"><b id="cvRascN">' + cvNomesDe(CV.rasc).length + '</b> nomes encontrados em ordem alfabética. Corrija o que veio errado e apague o que não for nome (uma pessoa por linha).</p><textarea id="cvNomes" rows="12">' + esc(CV.rasc) + '</textarea><div class="bg-acts" style="margin-top:8px"><button type="button" class="btn pri" data-cvb="nomes">Adicionar à lista</button><button type="button" class="btn ghost" data-cvb="descarta">Descartar</button></div></div>';
       else h += '<details class="bg-det"><summary>Ou digitar / colar os nomes</summary><div class="bg-card flat"><textarea id="cvNomes" rows="7" placeholder="Maria Souza&#10;João Lima&#10;…"></textarea><button type="button" class="btn pri" data-cvb="nomes" style="margin-top:8px">Adicionar à lista</button></div></details>';
       h += '<div class="bg-card"><div class="bg-acts"><button type="button" class="btn sm ghost" data-cvb="zera">Desmarcar todos</button><button type="button" class="btn sm ghost" data-cvb="excluir">🗑 Excluir esta lista</button></div></div>';
     }
-    return h;
+    return h + '</div></div>';
   }
   async function cvAbre(id) {
     try { CV.d = await limite(QE.db.convGet(id), 15000); } catch (e) { return toast('Não consegui abrir a lista (' + (e.code || e.message) + ').', true); }
@@ -3218,8 +3255,8 @@ body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.ht
     const vistos = {}, out = [], mi = { da: 1, de: 1, do: 1, das: 1, dos: 1, e: 1 };
     String(txt || '').split(/\r?\n/).forEach(function (ln) {
       ln.split(/\t| {3,}|\|/).forEach(function (seg) {
-        let n = seg.replace(/\s+(mesa|tel|cel|fone|whats\w*|crian[cç]a|adulto)\b.*$/i, '').replace(/^[\s\d.)\]\-–—•*·_:;,]+/, '').replace(/[\d(][\d\s().\-+x]{4,}$/i, '').replace(/[^A-Za-zÀ-ÿ'’.\- ]/g, ' ').replace(/\s+/g, ' ').trim().replace(/^[.\-'’ ]+|[-'’ ]+$/g, '');
-        if (n.replace(/[^A-Za-zÀ-ÿ]/g, '').length < 3 || CV_PAL.test(n)) return;
+        let n = seg.replace(/\s+(mesa|tel|cel|fone|whats\w*|crian[cç]a|adulto)\b.*$/i, '').replace(/^[\s\d.)\]\[|\/\\!\-–—•*·_:;,]+/, '').replace(/^[A-Za-z](?=[A-ZÀ-Ý][a-zà-ÿ])/, '').replace(/[\d(][\d\s().\-+x]{4,}$/i, '').replace(/[^A-Za-zÀ-ÿ'’.\- ]/g, ' ').replace(/\s+/g, ' ').trim().replace(/^[.\-'’ ]+|[-'’ ]+$/g, '');
+        if (n.replace(/[^A-Za-zÀ-ÿ]/g, '').length < 3 || CV_PAL.test(n) || !/[aeiouà-ÿ]/i.test(n)) return;
         n = n.split(' ').filter(function (p) { return p.replace(/[^A-Za-zÀ-ÿ]/g, '').length > 1 || mi[p.toLowerCase()]; }).join(' '); if (n.length < 3) return;
         n = n.split(' ').map(function (p) { return (p === p.toUpperCase() || p === p.toLowerCase()) && p.length > 1 ? p.toLowerCase().replace(/(^|[\-'’])([a-zà-ÿ])/g, function (m, a, c) { return a + c.toUpperCase(); }) : p; }).join(' ').replace(/\b(Da|De|Do|Das|Dos|E)\b/g, function (m) { return m.toLowerCase(); });
         const k = esNz(n); if (vistos[k]) return; vistos[k] = 1; out.push(n);
@@ -3231,7 +3268,7 @@ body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.ht
   function cvImgCanvas(src, mx) {
     return new Promise(function (res, rej) {
       const im = new Image(); im.onerror = function () { rej(new Error('imagem inválida')); };
-      im.onload = function () { const k = Math.min(1, mx / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k); const cx = c.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, c.width, c.height); cx.filter = 'grayscale(1) contrast(1.25)'; cx.drawImage(im, 0, 0, c.width, c.height); res(c); };
+      im.onload = function () { const mm = Math.max(im.naturalWidth, im.naturalHeight), k = mm < 1500 ? Math.min(2, 3000 / mm) : Math.min(1, mx / mm), c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k); const cx = c.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, c.width, c.height); cx.filter = 'grayscale(1)'; cx.drawImage(im, 0, 0, c.width, c.height); res(c); };
       im.src = src;
     });
   }
@@ -3328,11 +3365,16 @@ body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.ht
       try { await QE.db.convOk(CV.cur, id, v); } catch (er) { CV.d.ok[id] = !v; cvAtualizaTela(); toast('Não consegui salvar a marcação (' + (er.code || er.message) + '). Confira a conexão.', true); } finally { CV.pend--; } return;
     }
     if (t.id === 'cvFile' && t.files && t.files[0]) {
-      const f = t.files[0]; t.value = '';
-      const st = $('#cvOcr'); if (st) st.textContent = 'Guardando o arquivo…';
-      cvArqComprime(f).then(async function (r) { const aid = CV.cur + '_' + cvId(); await QE.db.convArqSet(aid, { tipo: r.tipo, nome: f.name, data: r.data, em: Date.now() }); CV.d.arq = (CV.d.arq || []).concat([{ id: aid, tipo: r.tipo, nome: f.name }]); await QE.db.convUpd(CV.cur, { arq: CV.d.arq }); CV.arq[aid] = { tipo: r.tipo, nome: f.name, data: r.data }; }).catch(function (er) { toast('Não guardei o arquivo (' + (er.message || er) + '), mas vou ler os nomes mesmo assim.'); });
-      try { const txt = await cvLeArquivo(f, function (m) { const e2 = $('#cvOcr'); if (e2) e2.textContent = m; }); CV.rasc = cvNomesDe(txt).join('\n'); if (!CV.rasc) toast('Não consegui achar nomes nesse arquivo. Tente uma foto mais nítida ou digite os nomes.', true); cvRender(); const ta = $('#cvNomes'); if (ta) ta.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
-      catch (er) { console.error(er); const e2 = $('#cvOcr'); if (e2) e2.textContent = ''; toast('Não consegui ler o arquivo: ' + (er.message || er), true); cvRender(); }
+      const fs2 = Array.prototype.slice.call(t.files); t.value = ''; let todo = CV.rasc || '';
+      try {
+        for (let i = 0; i < fs2.length; i++) {
+          const f = fs2[i], pre = fs2.length > 1 ? 'Arquivo ' + (i + 1) + ' de ' + fs2.length + ': ' : '', msg = function (m) { const e2 = $('#cvOcr'); if (e2) e2.textContent = m ? pre + m : ''; };
+          msg('guardando…');
+          cvArqComprime(f).then(async function (r) { const aid = CV.cur + '_' + cvId(); await QE.db.convArqSet(aid, { tipo: r.tipo, nome: f.name, data: r.data, em: Date.now() }); CV.d.arq = (CV.d.arq || []).concat([{ id: aid, tipo: r.tipo, nome: f.name }]); await QE.db.convUpd(CV.cur, { arq: CV.d.arq }); CV.arq[aid] = { tipo: r.tipo, nome: f.name, data: r.data }; }).catch(function (er) { toast('Não guardei “' + f.name + '” (' + (er.message || er) + '), mas vou ler os nomes mesmo assim.'); });
+          todo += '\n' + await cvLeArquivo(f, msg);
+        }
+        CV.rasc = cvNomesDe(todo).join('\n'); if (!CV.rasc) toast('Não consegui achar nomes. Tente uma foto mais nítida ou digite os nomes.', true); cvRender(); const ta = $('#cvNomes'); if (ta) ta.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch (er) { console.error(er); toast('Não consegui ler o arquivo: ' + (er.message || er), true); cvRender(); }
       return;
     }
   });
@@ -3342,7 +3384,7 @@ body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.ht
   /* ---------- Navegação ---------- */
   function view(v) {
     ['lista', 'edit', 'disp', 'tab', 'fotos', 'kanban', 'forn', 'fin', 'vis', 'contrato', 'obras', 'menus', 'deco','bar','escala','conv'].forEach(function (n) { $('#v-' + n).hidden = n !== v; });
-    $$('#tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === (v === 'edit' ? 'lista' : v)); });
+    $$('#tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === (v === 'edit' ? 'lista' : v)); if (b.classList.contains('on') && b.scrollIntoView) { try { b.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) { /* ok */ } } });
     if (v === 'disp') renderDisp();
     if (v === 'tab') renderTab();
     if (v === 'fotos') renderFotos();
@@ -3359,6 +3401,7 @@ body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.ht
     if (v === 'conv') cvInit();
     window.scrollTo(0, 0);
   }
+  $('#tabs').addEventListener('wheel', function (e) { const t = e.currentTarget; if (t.scrollWidth > t.clientWidth && Math.abs(e.deltaY) > Math.abs(e.deltaX)) { t.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
   $('#tabs').addEventListener('click', function (e) {
     const b = e.target.closest('button'); if (!b) return;
     if (dirty && !confirm('Há alterações não salvas neste orçamento. Sair mesmo assim?')) return;
@@ -5694,6 +5737,8 @@ body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.ht
   /* ---------- telas ---------- */
   function esRender() {
     $$('#esSub button').forEach(function (b) { b.classList.toggle('on', b.dataset.es === ES.sub); });
+    const dsc = { eventos: ES.ev ? 'Monte a escala deste evento: função, nome, horário e valor a pagar.' : 'Escolha um evento para montar a escala de quem vai trabalhar.', massa: 'Escale uma pessoa em vários eventos de uma só vez.', pessoas: 'Cadastro de quem trabalha com você: WhatsApp e função de costume.', enviar: 'Mande a escala pelo WhatsApp (uma pessoa) ou veja o que ela tem pela frente.', pag: 'Escolha eventos e veja quanto pagar a cada pessoa.', padroes: 'Quantas pessoas de cada função um evento costuma pedir, por faixa de convidados.' };
+    const de = $('#esDesc'); if (de) de.textContent = dsc[ES.sub] || '';
     let h = ES.ok ? '' : '<p class="demo">' + esc(ES.msg) + ' <button type="button" class="btn sm" data-esb="retry">Tentar de novo</button></p>';
     const v = { eventos: esVEventos, massa: esVMassa, pessoas: esVPessoas, enviar: esVEnviar, pag: esVPag, padroes: esVPadroes }[ES.sub];
     if (ES.sub === 'eventos' && ES.ev) { const x = lista.find(function (y) { return y.id === ES.ev; }); h += x ? esVEvento(x) : esVEventos(); } else h += v();
@@ -5716,15 +5761,16 @@ body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.ht
     return '<input type="search" id="esBusca" class="bg-busca" placeholder="🔍 Buscar evento ou data…" value="' + esc(ES.q) + '" autocomplete="off"><label class="chk" style="margin:4px 0 10px"><input type="checkbox" id="esPass"' + (ES.pass ? ' checked' : '') + '> mostrar eventos que já passaram</label>' +
       (evs.length ? '<div id="esLista">' + evs.map(function (x) {
         const dm = esDM(x.dataEvento), j = esJanela(x), n = esCont(x), cls = n.t === 0 ? 'vazio' : n.p === n.t ? 'cheio' : 'parc';
-        return '<button type="button" class="es-ev" data-esabrir="' + esc(x.id) + '"><span class="d"><b>' + dm.d + '</b><small>' + dm.m + '</small></span><span class="n"><b>' + esc(esNomeEv(x)) + '</b><small>' + esc(esDow(x.dataEvento)) + (j[0] ? ' · ' + j[0] + ' às ' + j[1] : '') + ' · ' + (bgQtdProp(x) || '?') + ' pessoas</small></span><span class="st ' + cls + '">' + (n.t ? n.p + '/' + n.t : 'sem escala') + '</span></button>';
+        const pc = n.t ? Math.round(n.p / n.t * 100) : 0, pas = x.dataEvento && x.dataEvento < QE.hoje();
+        return '<button type="button" class="es-ev ' + cls + '" data-esabrir="' + esc(x.id) + '"><span class="d"><b>' + dm.d + '</b><small>' + dm.m + '</small></span><span class="n"><b>' + esc(esNomeEv(x)) + '</b><small>' + esc(esDow(x.dataEvento)) + (j[0] ? ' · ' + j[0] + ' às ' + j[1] : '') + ' · ' + (bgQtdProp(x) || '?') + ' convidados' + (pas ? ' · realizado' : '') + '</small><span class="es-pb2"><span style="width:' + pc + '%"></span></span></span><span class="st ' + cls + '">' + (n.t ? n.p + '/' + n.t + '<small>vagas</small>' : 'sem escala') + '</span></button>';
       }).join('') + '</div>' : '<p class="hint">Nenhum evento ' + (q ? 'encontrado' : 'ganho / em contrato' + (ES.pass ? '' : ' daqui para frente')) + '.</p>');
   }
   const esVal = function (v) { if (typeof v === 'number') return v; v = String(v || '').replace(/[^\d.,]/g, ''); if (!v) return 0; if (v.indexOf(',') >= 0) v = v.replace(/\./g, '').replace(',', '.'); return parseFloat(v) || 0; };
   const esDiaVal = function (ls) { return ls.reduce(function (t, l) { return t + esVal(l.valor); }, 0); };
-  function esCustoTxt(x) { const ls = esEscala(x).linhas.filter(function (l) { return l.nome; }); const t = esDiaVal(ls), p = esDiaVal(ls.filter(function (l) { return l.pago; })); return t ? 'Pagamentos desta escala: ' + QE.brl(t) + ' · pagos ' + QE.brl(p) + ' · falta pagar ' + QE.brl(t - p) : 'Pagamentos: toque em “R$” embaixo do nome de cada pessoa para informar o valor.'; }
+  function esCustoTxt(x) { const ls = esEscala(x).linhas.filter(function (l) { return l.nome; }); const t = esDiaVal(ls), p = esDiaVal(ls.filter(function (l) { return l.pago; })); return t ? 'Pagamentos desta escala: ' + QE.brl(t) + ' · pagos ' + QE.brl(p) + ' · falta pagar ' + QE.brl(t - p) : 'Pagamentos: preencha o valor a pagar na linha de cada pessoa.'; }
   function esLinhaHTML(x, l) {
     const w = esConflito(x, l);
-    return '<div class="es-ln" data-esl="' + l.id + '"><input list="esFunc" data-esf="funcao" value="' + esc(l.funcao) + '" placeholder="Função" autocomplete="off" aria-label="Função"><input list="esPess" data-esf="nome" value="' + esc(l.nome) + '" placeholder="Nome" autocomplete="off" aria-label="Nome"><input type="time" data-esf="ini" value="' + esc(l.ini || '') + '" aria-label="Início"><input type="time" data-esf="fim" value="' + esc(l.fim || '') + '" aria-label="Fim"><button type="button" class="bg-x" data-esdel="' + l.id + '" aria-label="Remover linha">✕</button><small class="es-w">' + esc(w) + '</small>' + (String(l.nome || '').trim() ? '<div class="es-pg"><span>R$</span><input inputmode="decimal" data-esf="valor" value="' + esc(l.valor || '') + '" placeholder="valor a pagar" aria-label="Valor a pagar"><label><input type="checkbox" data-esf="pago"' + (l.pago ? ' checked' : '') + '> pago</label></div>' : '') + esMais(x, l) + '</div>';
+    return '<div class="es-ln" data-esl="' + l.id + '"><input class="c-f" list="esFunc" data-esf="funcao" value="' + esc(l.funcao) + '" placeholder="Função" autocomplete="off" aria-label="Função"><input class="c-n" list="esPess" data-esf="nome" value="' + esc(l.nome) + '" placeholder="Nome" autocomplete="off" aria-label="Nome"><input class="c-i" type="time" data-esf="ini" value="' + esc(l.ini || '') + '" aria-label="Início"><input class="c-o" type="time" data-esf="fim" value="' + esc(l.fim || '') + '" aria-label="Fim"><label class="c-v"><span>R$</span><input data-esf="valor" inputmode="decimal" value="' + esc(l.valor || '') + '" placeholder="0,00" aria-label="Valor a pagar"></label><label class="c-p' + (l.pago ? ' on' : '') + '" title="Marcar como pago"><input type="checkbox" data-esf="pago"' + (l.pago ? ' checked' : '') + '><span>pago</span></label><button type="button" class="bg-x c-x" data-esdel="' + l.id + '" aria-label="Remover linha">✕</button><small class="es-w">' + esc(w) + '</small>' + esMais(x, l) + '</div>';
   }
   function esMais(x, l) {
     const outras = esEscala(x).linhas.filter(function (y) { return y.id !== l.id && l.nome && esNz(y.nome) === esNz(l.nome); });
@@ -5736,13 +5782,13 @@ body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.ht
   function esVEvento(x) {
     const e = esEscala(x), j = esJanela(x), sug = esPadSugerido(x), sel = ES.padSel[x.id] || (e.pad && ES.c.padroes.find(function (p) { return p.id === e.pad; }) ? e.pad : (sug ? sug.id : '')), n = esCont(x), secs = esSecoes(x), dm = esDM(x.dataEvento);
     const livres = ES.c.secoes.filter(function (s) { return secs.indexOf(s) < 0; });
-    return '<button type="button" class="btn ghost" data-esb="voltar">← Voltar aos eventos</button>' +
+    return '<button type="button" class="btn ghost" data-esb="voltar">← Voltar aos eventos</button><div class="es-top">' +
       '<div class="bg-card es-hd"><div class="es-hdd"><b>' + dm.d + '</b><small>' + dm.m + ' · ' + esc(esDow(x.dataEvento)) + '</small></div><div><b>' + esc(esNomeEv(x)) + '</b><small>' + (j[0] ? 'Evento das ' + j[0] + ' às ' + j[1] + ' · ' : '') + (bgQtdProp(x) || '?') + ' convidados</small><small id="esResumo">' + n.p + ' de ' + n.t + ' vagas preenchidas</small></div></div>' +
       '<div class="bg-card"><div class="f"><label>Padrão de escala' + (sug ? ' (sugerido pelos ' + (bgQtdProp(x) || '?') + ' convidados)' : '') + '</label><select id="esPadSel"><option value="">— escolha —</option>' + ES.c.padroes.map(function (p) { return '<option value="' + p.id + '"' + (p.id === sel ? ' selected' : '') + '>' + esc(p.nome) + ' (' + p.min + '–' + p.max + ')</option>'; }).join('') + '</select></div>' +
-      '<p class="es-custo" id="esCusto">' + esCustoTxt(x) + '</p><div class="bg-acts"><button type="button" class="btn sm pri" data-esb="aplicar">Aplicar padrão</button><button type="button" class="btn sm" data-esb="horarios">Horário do evento em todos</button><button type="button" class="btn sm ghost" data-esb="limpar">Limpar escala</button></div><button type="button" class="btn bg-big" data-esb="envtodos">📲 Enviar escala a todos os escalados</button>' + (ES.envAll === x.id ? esPainelEnvio(x) : '') + '<p class="hint" style="margin:0">Aplicar só <b>acrescenta as vagas que faltam</b>; nada que você preencheu é apagado. Depois é só editar, remover ou acrescentar pessoas livremente.</p></div>' +
+      '<p class="es-custo" id="esCusto">' + esCustoTxt(x) + '</p><div class="bg-acts"><button type="button" class="btn sm pri" data-esb="aplicar">Aplicar padrão</button><button type="button" class="btn sm" data-esb="horarios">Horário do evento em todos</button><button type="button" class="btn sm ghost" data-esb="limpar">Limpar escala</button></div><button type="button" class="btn bg-big" data-esb="envtodos">📲 Enviar escala a todos os escalados</button>' + (ES.envAll === x.id ? esPainelEnvio(x) : '') + '<p class="hint" style="margin:0">Aplicar só <b>acrescenta as vagas que faltam</b>; nada que você preencheu é apagado. Depois é só editar, remover ou acrescentar pessoas livremente.</p></div></div>' +
       (secs.length ? secs.map(function (s) {
         const ls = e.linhas.filter(function (l) { return l.sec === s; });
-        return '<div class="es-tb"><div class="bg-cat">' + esc(s) + ' <span class="es-cnt" data-escnt="' + esc(s) + '">' + ls.filter(function (l) { return l.nome; }).length + '/' + ls.length + '</span></div><div class="es-th"><span>Função</span><span>Nome</span><span>Início</span><span>Fim</span><span></span></div>' + ls.map(function (l) { return esLinhaHTML(x, l); }).join('') + '<button type="button" class="es-add" data-esadd="' + esc(s) + '">+ Adicionar linha</button></div>';
+        return '<div class="es-tb"><div class="bg-cat">' + esc(s) + ' <span class="es-cnt" data-escnt="' + esc(s) + '">' + ls.filter(function (l) { return l.nome; }).length + '/' + ls.length + '</span></div><div class="es-th"><span>Função</span><span>Nome</span><span>Início</span><span>Fim</span><span>Valor</span><span>Pago</span><span></span></div>' + ls.map(function (l) { return esLinhaHTML(x, l); }).join('') + '<button type="button" class="es-add" data-esadd="' + esc(s) + '">+ Adicionar linha</button></div>';
       }).join('') : '<p class="hint">Escala vazia. Aplique um padrão acima ou adicione uma seção.</p>') +
       '<div class="bg-card flat"><div class="f"><label>Adicionar seção a este evento</label><select id="esSecNova">' + livres.map(function (s) { return '<option>' + esc(s) + '</option>'; }).join('') + '<option value="__outra">Outra (digitar)…</option></select></div><button type="button" class="btn sm" data-esb="addsec">+ Adicionar seção</button></div>';
   }
@@ -5768,7 +5814,7 @@ body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.ht
       '<div class="f"><label>Observação para todos (opcional)</label><textarea id="eevObs" rows="2" placeholder="Ex.: chegar 30 min antes, uniforme preto…">' + esc(ES.obsEnv || '') + '</textarea></div>' +
       ps.map(function (pe) {
         const tel = esTelDe(pe), feito = ES.env[x.id + '|' + pe.k];
-        return '<div class="es-ev' + (feito ? ' ok' : '') + '"><div class="i"><b>' + esc(pe.nome) + '</b><small>' + esc(pe.ls.map(function (l) { return (l.funcao || l.sec) + (l.ini ? ' ' + l.ini + '–' + l.fim : ''); }).join(' · ')) + '</small></div>' +
+        return '<div class="es-er' + (feito ? ' ok' : '') + '"><div class="i"><b>' + esc(pe.nome) + '</b><small>' + esc(pe.ls.map(function (l) { return (l.funcao || l.sec) + (l.ini ? ' ' + l.ini + '–' + l.fim : ''); }).join(' · ')) + '</small></div>' +
           '<input class="es-tel" inputmode="tel" data-eevtel="' + esc(pe.k) + '" value="' + esc(tel) + '" placeholder="(11) 99999-9999" aria-label="WhatsApp de ' + esc(pe.nome) + '">' +
           '<button type="button" class="btn sm' + (feito ? '' : ' pri') + '" data-esb="envwa:' + esc(pe.k) + '">' + (feito ? '✓ Enviada · de novo' : 'Enviar') + '</button></div>';
       }).join('') + '</div>';
@@ -5857,13 +5903,13 @@ body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.ht
   }
   function esVPag() {
     ES.pgSel = ES.pgSel || {};
-    const todos = esEventos().sort(function (a, b) { return porDataEv(b, a); }), hoje = QE.hoje();
-    let h = '<div class="bg-card"><h3>Escolha os eventos</h3><p class="hint" style="margin-top:0">Marque um ou mais eventos para ver quem trabalhou neles e quanto pagar a cada pessoa.</p><div class="bg-chips" style="margin:0 0 8px"><button type="button" class="bg-chip" data-esb="pgpass">Já realizados</button><button type="button" class="bg-chip" data-esb="pgprox">Próximos</button><button type="button" class="bg-chip" data-esb="pgtodos">Todos</button><button type="button" class="bg-chip" data-esb="pgnenhum">Nenhum</button></div>' +
+    const todos = esEventos().sort(porDataEv), hoje = QE.hoje();
+    let h = '<div class="es-pgrid"><div class="es-pgl"><div class="bg-card"><h3>Escolha os eventos</h3><p class="hint" style="margin-top:0">Marque um ou mais eventos para ver quem trabalhou neles e quanto pagar a cada pessoa.</p><div class="bg-chips" style="margin:0 0 8px"><button type="button" class="bg-chip" data-esb="pgpass">Já realizados</button><button type="button" class="bg-chip" data-esb="pgprox">Próximos</button><button type="button" class="bg-chip" data-esb="pgtodos">Todos</button><button type="button" class="bg-chip" data-esb="pgnenhum">Nenhum</button></div>' +
       (todos.length ? todos.map(function (x) {
         const dm = esDM(x.dataEvento), ls = esEscala(x).linhas.filter(function (l) { return l.nome; }), t = esDiaVal(ls);
         return '<label class="bg-sel"><input type="checkbox" data-espg="' + esc(x.id) + '"' + (ES.pgSel[x.id] ? ' checked' : '') + '><span><b>' + dm.d + ' ' + dm.m + ' · ' + esc(esNomeEv(x)) + '</b><small>' + (x.dataEvento && x.dataEvento < hoje ? 'realizado' : 'próximo') + ' · ' + ls.length + ' escalado(s)' + (t ? ' · ' + QE.brl(t) : ' · sem valores') + '</small></span></label>';
-      }).join('') : '<p class="hint">Nenhum evento ganho / em contrato ainda.</p>') + '</div>';
-    const d = esPgDados(); if (!d.evs.length) return h;
+      }).join('') : '<p class="hint">Nenhum evento ganho / em contrato ainda.</p>') + '</div></div><div class="es-pgr">';
+    const d = esPgDados(); if (!d.evs.length) return h + '<div class="bg-card"><p class="hint" style="margin:0">⬅ Marque um ou mais eventos para ver o resumo de pagamentos aqui.</p></div></div></div>';
     h += '<div class="bg-card es-env"><div class="bg-h"><h3>Resumo de ' + d.evs.length + ' evento(s)</h3><button type="button" class="btn sm" data-esb="pgcopia">Copiar</button></div>' +
       '<div class="cv-big"><b>' + QE.brl(d.tot) + '</b><span>a pagar no total</span></div><div class="cv-sm">Pago ' + QE.brl(d.pago) + ' · falta ' + QE.brl(d.tot - d.pago) + ' · ' + d.pes.length + ' pessoa(s)</div>' +
       (d.semValor ? '<p class="hint" style="margin:6px 0 0">⚠ ' + d.semValor + ' dia(s) de pessoas sem valor informado.</p>' : '') + '</div>' +
@@ -5873,7 +5919,7 @@ body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.ht
           Object.keys(p.dias).map(function (id) { const z = p.dias[id], dm = esDM(z.x.dataEvento), v = esDiaVal(z.ls); return '<div class="es-pv" style="grid-template-columns:1fr auto"><div><b>' + dm.d + ' ' + dm.m + ' · ' + esc(z.x.empresa) + '</b><small>' + esc(z.ls.map(function (l) { return l.funcao || l.sec; }).join(' + ')) + '</small></div><b>' + (v ? QE.brl(v) : 'sem valor') + (z.ls.every(function (l) { return l.pago; }) ? ' ✓' : '') + '</b></div>'; }).join('') +
           '</div><div class="bg-acts"><button type="button" class="btn sm' + (tudoPago ? '' : ' pri') + '" data-esb="pgpago:' + esc(p.k) + '">' + (tudoPago ? 'Desmarcar pago' : '✓ Marcar tudo pago') + '</button><button type="button" class="btn sm ghost" data-esb="ver:' + esc((ES.c.pessoas.find(function (y) { return esNz(y.nome) === p.k; }) || {}).id || '') + '">Abrir pessoa</button></div></details>';
       }).join('') : '<p class="hint">Ninguém escalado nesses eventos.</p>');
-    return h;
+    return h + '</div></div>';
   }
   function esVPadroes() {
     const sc = ES.c.secoes;
@@ -5935,7 +5981,7 @@ body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.ht
   $('#v-escala').addEventListener('input', function (e) {
     const t = e.target, ds = t.dataset;
     if (t.id === 'esBusca') { ES.q = t.value; const tmp = document.createElement('div'); tmp.innerHTML = esVEventos(); const n = tmp.querySelector('#esLista'), o = $('#esLista'); if (o && n) o.innerHTML = n.innerHTML; else esRender(); const f = $('#esBusca'); return; }
-    if (ds.esf) { const r = esLinhaDe(t); if (!r.l) return; r.l[ds.esf] = t.type === 'checkbox' ? t.checked : t.value; esSalvaEv(r.x); if (ds.esf === 'valor' || ds.esf === 'pago') { const cu = $('#esCusto'); if (cu) cu.textContent = esCustoTxt(r.x); return; } if (ds.esf === 'ini' || ds.esf === 'fim') esAtualizaAvisos(); return; }
+    if (ds.esf) { const r = esLinhaDe(t); if (!r.l) return; r.l[ds.esf] = t.type === 'checkbox' ? t.checked : t.value; if (t.type === 'checkbox' && t.parentElement) t.parentElement.classList.toggle('on', t.checked); esSalvaEv(r.x); if (ds.esf === 'valor' || ds.esf === 'pago') { const cu = $('#esCusto'); if (cu) cu.textContent = esCustoTxt(r.x); return; } if (ds.esf === 'ini' || ds.esf === 'fim') esAtualizaAvisos(); return; }
     if (t.id === 'esmValor') { ES.massa.valor = t.value; return; } if (t.id === 'esmNome') { ES.massa.nome = t.value; return; } if (ds.esmr) {
       const q = ds.esmr.split(':'), r = ES.massa.roles[+q[0]]; r[q[1]] = t.value;
       if (q[1] === 'funcao' && !r.secManual) { const nz = esNz(t.value), hit = ES.c.padroes.reduce(function (a2, p) { return a2 || p.itens.find(function (i) { return esNz(i.funcao) === nz; }); }, null); if (hit && ES.c.secoes.indexOf(hit.sec) >= 0) { r.sec = hit.sec; const sel = document.querySelector('[data-esmr="' + q[0] + ':sec"]'); if (sel) sel.value = hit.sec; } }
