@@ -3264,7 +3264,39 @@ body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.ht
     });
     return out.sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); });
   }
+  /* limpa a imagem antes de ler: tira linhas de tabela e a coluna de números, endireita o tamanho do texto */
+  function cvPrepara(im) {
+    const W0 = im.naturalWidth, H0 = im.naturalHeight, k0 = Math.max(W0, H0) > 2600 ? 2600 / Math.max(W0, H0) : 1, w = Math.round(W0 * k0), h = Math.round(H0 * k0);
+    const c0 = document.createElement('canvas'); c0.width = w; c0.height = h; const x0 = c0.getContext('2d', { willReadFrequently: true }); x0.fillStyle = '#fff'; x0.fillRect(0, 0, w, h); x0.drawImage(im, 0, 0, w, h);
+    const id = x0.getImageData(0, 0, w, h), px = id.data, g = new Uint8Array(w * h), hist = new Array(256).fill(0);
+    for (let i = 0, j = 0; i < px.length; i += 4, j++) { const v = (px[i] * 299 + px[i + 1] * 587 + px[i + 2] * 114) / 1000 | 0; g[j] = v; hist[v]++; }
+    let sum = 0; for (let i = 0; i < 256; i++) sum += i * hist[i]; let wB = 0, sB = 0, best = 0, th = 128; const tot = w * h;
+    for (let t = 0; t < 256; t++) { wB += hist[t]; if (!wB) continue; const wF = tot - wB; if (!wF) break; sB += t * hist[t]; const mB = sB / wB, mF = (sum - sB) / wF, v = wB * wF * (mB - mF) * (mB - mF); if (v > best) { best = v; th = t; } }
+    let dark = 0; for (let i = 0; i < g.length; i++) if (g[i] < th) dark++; const inv = dark > tot * 0.5;
+    const ink = new Uint8Array(w * h); for (let i = 0; i < g.length; i++) ink[i] = (inv ? g[i] >= th : g[i] < th) ? 1 : 0;
+    const vl = new Uint8Array(w), hl = new Uint8Array(h);
+    for (let x = 0; x < w; x++) { let run = 0, mx = 0; for (let y = 0; y < h; y++) { if (ink[y * w + x]) { run++; if (run > mx) mx = run; } else run = 0; } if (mx >= h * 0.45) vl[x] = 1; }
+    for (let y = 0; y < h; y++) { let run = 0, mx = 0; for (let x = 0; x < w; x++) { if (ink[y * w + x]) { run++; if (run > mx) mx = run; } else run = 0; } if (mx >= w * 0.45) hl[y] = 1; }
+    const vl2 = new Uint8Array(w), hl2 = new Uint8Array(h); for (let x = 0; x < w; x++) if (vl[x]) { for (let d = -2; d <= 2; d++) if (x + d >= 0 && x + d < w) vl2[x + d] = 1; } for (let y = 0; y < h; y++) if (hl[y]) { for (let d = -2; d <= 2; d++) if (y + d >= 0 && y + d < h) hl2[y + d] = 1; }
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (vl2[x] || hl2[y]) { ink[y * w + x] = 0; g[y * w + x] = 255; }
+    /* coluna de números: faixa estreita à esquerda de uma linha vertical */
+    let left = 0, grp = [], cur = null; for (let x = 0; x < w; x++) { if (vl[x]) { if (!cur) { cur = { a: x, b: x }; grp.push(cur); } else cur.b = x; } else cur = null; }
+    const colInk = new Int32Array(w); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (ink[y * w + x]) colInk[x]++;
+    const span = function (a, b) { let mn = -1, mxx = -1; for (let x = a; x < b; x++) if (colInk[x] > 0) { if (mn < 0) mn = x; mxx = x; } return mn < 0 ? 0 : mxx - mn + 1; };
+    grp.filter(function (q) { return q.b > w * 0.03 && q.a < w * 0.32; }).forEach(function (q) { if (span(0, q.a) > 0 && span(0, q.a) < w * 0.22 && span(q.b + 1, w) > w * 0.35) left = Math.max(left, q.b + 1); });
+    let x1 = w, x2 = 0, y1 = h, y2 = 0; for (let y = 0; y < h; y++) for (let x = left; x < w; x++) if (ink[y * w + x]) { if (x < x1) x1 = x; if (x > x2) x2 = x; if (y < y1) y1 = y; if (y > y2) y2 = y; }
+    if (x2 <= x1 || y2 <= y1) return null;
+    /* altura típica de uma linha de texto */
+    const bands = []; let inB = false, s0 = 0; for (let y = y1; y <= y2 + 1; y++) { let n = 0; if (y <= y2) for (let x = x1; x <= x2; x++) n += ink[y * w + x]; if (n > 0 && !inB) { inB = true; s0 = y; } else if (n === 0 && inB) { inB = false; if (y - s0 >= 4) bands.push(y - s0); } }
+    bands.sort(function (a, b) { return a - b; }); const hm = bands.length ? bands[bands.length >> 1] : 20, sc = hm < 26 ? Math.min(3.2, 28 / hm) : hm > 70 ? 40 / hm : 1, pad = 24;
+    const cw = x2 - x1 + 1, ch = y2 - y1 + 1, src = document.createElement('canvas'); src.width = cw; src.height = ch; const sx = src.getContext('2d'), sd = sx.createImageData(cw, ch);
+    for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) { const v = inv ? 255 - g[(y + y1) * w + x + x1] : g[(y + y1) * w + x + x1], o = (y * cw + x) * 4; sd.data[o] = sd.data[o + 1] = sd.data[o + 2] = v; sd.data[o + 3] = 255; }
+    sx.putImageData(sd, 0, 0);
+    const out = document.createElement('canvas'); out.width = Math.round(cw * sc) + pad * 2; out.height = Math.round(ch * sc) + pad * 2; const ox = out.getContext('2d'); ox.fillStyle = '#fff'; ox.fillRect(0, 0, out.width, out.height); ox.imageSmoothingQuality = 'high'; ox.drawImage(src, pad, pad, Math.round(cw * sc), Math.round(ch * sc));
+    return out;
+  }
   async function cvOcrCanvas(cvs, w) { const r = await w.recognize(cvs); return r.data.text; }
+  function cvImgEl(src) { return new Promise(function (res, rej) { const im = new Image(); im.onerror = function () { rej(new Error('imagem inválida')); }; im.onload = function () { res(im); }; im.src = src; }); }
   function cvImgCanvas(src, mx) {
     return new Promise(function (res, rej) {
       const im = new Image(); im.onerror = function () { rej(new Error('imagem inválida')); };
@@ -3290,7 +3322,7 @@ body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.ht
       if (w) await w.terminate();
     } else {
       const url = URL.createObjectURL(file); let w;
-      try { const c = await cvImgCanvas(url, 2400); w = await mkWorker(); texto = await cvOcrCanvas(c, w); } finally { URL.revokeObjectURL(url); if (w) await w.terminate(); }
+      try { const im = await cvImgEl(url), c = cvPrepara(im) || await cvImgCanvas(url, 2400); w = await mkWorker(); texto = await cvOcrCanvas(c, w); } finally { URL.revokeObjectURL(url); if (w) await w.terminate(); }
     }
     msg(''); return texto;
   }
