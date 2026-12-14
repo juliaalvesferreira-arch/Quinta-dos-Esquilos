@@ -3279,7 +3279,7 @@ body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.ht
       pags[pags.length - 1].push({ h: x }); usado += SEC;
       let i = 0;
       x.l.forEach(function (p) {
-        if (usado + ALT > H1 - RODA) { pags.push([{ h: x, cont: true }]); usado = 34; }
+        if (usado + ALT > H1 - RODA) { pags.push([{ h: x, cont: true }]); usado = 50; }
         pags[pags.length - 1].push({ r: p, i: ++i, x: x }); usado += ALT;
       });
     });
@@ -3289,7 +3289,7 @@ body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.ht
     return pags.map(function (pg, k) {
       let h = '<div class="pg">' + (k === 0 ? hd : '') + '<div style="padding:' + (k === 0 ? 14 : 46) + 'px 52px 0">';
       pg.forEach(function (it) {
-        if (it.h) h += '<div style="margin:' + (k === 0 && it === pg[0] ? 0 : 10) + 'px 0 6px;padding-top:4px;border-bottom:1px solid #d8c08c;display:flex;align-items:baseline;gap:8px;height:' + (it.cont ? 28 : 42) + 'px"><span class="dsp" style="font-size:20px">' + it.h.t + '' + '</span>' + (it.h.s && !it.cont ? '<span style="font-size:9px;color:#8a8374">' + it.h.s + '</span>' : '') + '</div>';
+        if (it.h) h += '<div style="margin:' + (k === 0 && it === pg[0] ? 0 : 10) + 'px 0 6px;padding-top:4px;border-bottom:1px solid #d8c08c;display:flex;align-items:baseline;gap:8px;height:42px"><span class="dsp" style="font-size:20px">' + it.h.t + '' + '</span>' + (it.h.s && !it.cont ? '<span style="font-size:9px;color:#8a8374">' + it.h.s + '</span>' : '') + '</div>';
         else h += '<div style="height:' + ALT + 'px;line-height:' + ALT + 'px;display:flex;border-bottom:1px solid #efe8d8;font-size:11.5px;font-weight:400"><span style="width:30px;color:#b99557;font-size:10px">' + it.i + '</span><span style="flex:1">' + esc(it.r.n) + (it.r.extra ? ' <span style="color:#8a8374;font-size:10px">(fora da lista)</span>' : '') + '</span>' + (it.x.papel && it.r.papel ? '<span style="color:#8a8374;font-size:10px">' + esc(it.r.papel) + '</span>' : '') + '</div>';
       });
       return h + '</div><div style="position:absolute;left:52px;right:52px;bottom:26px;display:flex;justify-content:space-between;font-size:8.5px;color:#8a8374;border-top:1px solid #e7dfce;padding-top:6px"><span>Lista de presença · gerada em ' + QE.fmtData(QE.hoje()) + '</span><span>' + (k + 1) + ' / ' + total + '</span></div></div>';
