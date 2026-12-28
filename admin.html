@@ -1576,7 +1576,9 @@ body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.ht
       { id: 'a1', nome: 'Pessoas complementares', obs: OBS5, preco: 310, un: 'pessoa' },
       { id: 'a2', nome: 'Crianças 7 a 12 anos', obs: OBS5, preco: 175, un: 'pessoa' },
       { id: 'a3', nome: 'Staff do cliente (motorista / músico / fotógrafo / etc…)', preco: 130, un: 'pessoa' } ] },
-    { g: 'B', titulo: 'Chopp barril extra', cols: true, nota: '* Barris extra em consignação, somente em caso de opção marca Germânia', linhas: [
+    { g: 'B', titulo: 'Chopp barril extra', cols: true, nota: '* Barris extra em consignação, somente em caso de opção marca Soft Beer ou Germânia', linhas: [
+      { id: 'b7', nome: 'Soft Beer · barril 30 litros', preco: 890, un: 'barril' },
+      { id: 'b8', nome: 'Soft Beer · barril 50 litros', preco: 1400, un: 'barril' },
       { id: 'b1', nome: 'Germânia · barril 30 litros', preco: 940, un: 'barril' },
       { id: 'b2', nome: 'Germânia · barril 50 litros', preco: 1450, un: 'barril' },
       { id: 'b3', nome: 'Brahma · barril 30 litros', preco: 1150, un: 'barril' },
@@ -1890,7 +1892,7 @@ body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.ht
     if (req.doces) sel.d1 = -1;
     if (req.estadia && QE.ehSocial(req)) sel.est1 = 1;
     return {
-      data: QE.hoje(), validade: cfg.validade, bar: 'prata', limite7: true,
+      data: QE.hoje(), validade: cfg.validade, bar: 'prata', limite7: true, choppRef: 'softbeer',
       pacote: null, cafe: null, doces: null, b50: null, b30: null, parcelas: null,
       sel: sel, preco: {}, cron: {},
       cfgSnap: QE.snapCfg(cfg), cfgEm: QE.hoje()
@@ -1939,13 +1941,15 @@ body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.ht
       return { t: x.t || '', d: x.d || '', q: q, v: v, total: q * v, subs: (x.subs || []).filter(function (z) { return String(z || '').trim(); }) };
     });
     /* Troca da marca do chopp: o cliente paga só a diferença do barril em relação à Germânia */
-    const marca = o.chopp && QE.MARCAS_CHOPP[o.chopp] ? o.chopp : 'germania';
+    /* marca incluída no pacote: Soft Beer nos orçamentos novos (choppRef); os antigos seguem com a Germânia */
+    const ref = o.choppRef && QE.MARCAS_CHOPP[o.choppRef] ? o.choppRef : 'germania';
+    const marca = o.chopp && QE.MARCAS_CHOPP[o.chopp] ? o.chopp : ref;
     let troca = null;
-    if (marca !== 'germania' && !exc.chopp) {
+    if (marca !== ref && !exc.chopp) {
       const preco = function (id) { let v = null; QE.CATALOGO.forEach(function (g) { g.linhas.forEach(function (l) { if (l.id === id) v = pick(cfg.precos && cfg.precos[id], l.preco); }); }); return v; };
-      const ids = { brahma: ['b3', 'b4'], heineken: ['b5', 'b6'] }[marca];
-      const d30 = preco(ids[0]) - preco('b1'), d50 = preco(ids[1]) - preco('b2');
-      troca = { marca: marca, nome: QE.MARCAS_CHOPP[marca], b30: b30, b50: b50, d30: d30, d50: d50, valor: b30 * d30 + b50 * d50 };
+      const ids = QE.IDS_CHOPP[marca], idr = QE.IDS_CHOPP[ref];
+      const d30 = preco(ids[0]) - preco(idr[0]), d50 = preco(ids[1]) - preco(idr[1]);
+      troca = { marca: marca, nome: QE.MARCAS_CHOPP[marca], de: QE.MARCAS_CHOPP[ref], b30: b30, b50: b50, d30: d30, d50: d50, valor: b30 * d30 + b50 * d50 };
     }
     const extrasTot = extras.reduce(function (t, x) { return t + x.total; }, 0) + (troca ? troca.valor : 0);
     const compl = grupos.reduce(function (s, g) { return s + g.total; }, 0) + extrasTot;
@@ -2083,7 +2087,7 @@ body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.ht
       desconto: { tipo: dsc.tipo === 'pct' ? 'pct' : 'valor', valor: +dsc.valor || 0, val: descVal }, nfRef: nfRef,
       janela: jn, janelaAuto: janelaAuto, tpl: tpl, nDjs: nDjs,
       evento: ev, letraExtras: letraExtras,
-      grupos: grupos, extras: extras, troca: troca, marca: marca, extrasTot: extrasTot, compl: compl, soma: soma, nfPct: nfPct, nfVal: nfVal, total: total,
+      grupos: grupos, extras: extras, troca: troca, marca: marca, ref: ref, extrasTot: extrasTot, compl: compl, soma: soma, nfPct: nfPct, nfVal: nfVal, total: total,
       desc: desc, avista: avista, mesOrc: MESES[dq.getMonth()], parcelas: parcelas, difParc: difParc, parcDia: parcDia, cartao: cartao, cartaoCC: cartaoCC, cron: cron, prem: prem
     };
   };
@@ -2094,7 +2098,8 @@ body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.ht
     const e = QE.ESTILOS_BANDA.find(function (x) { return x[0] === b.e; });
     return b.e === 'outros' ? ('Outros' + (b.t ? ': ' + b.t : '')) : (e ? e[1] : '');
   };
-  QE.MARCAS_CHOPP = { germania: 'Germânia', brahma: 'Brahma', heineken: 'Heineken' };
+  QE.MARCAS_CHOPP = { softbeer: 'Soft Beer', germania: 'Germânia', brahma: 'Brahma', heineken: 'Heineken' };
+  QE.IDS_CHOPP = { softbeer: ['b7', 'b8'], germania: ['b1', 'b2'], brahma: ['b3', 'b4'], heineken: ['b5', 'b6'] };
   /* telefone: padrão brasileiro (DDD) ou internacional (+país). Mais de 11 dígitos, "+" no começo ou 11 dígitos sem o 9 do celular = internacional */
   QE.telIntl = function (v) {
     const t = String(v || '').trim(), d = t.replace(/\D/g, '');
@@ -2146,7 +2151,7 @@ body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.ht
      Gestão de fornecedores: o que cada fornecedor precisa receber
      ==================================================================== */
   QE.FORNECEDORES = [
-    ['bar', 'Bar de drinks'], ['dj', 'DJ'], ['chopp-germania', 'Chopp Germânia'], ['chopp-bh', 'Chopp Brahma / Heineken'],
+    ['bar', 'Bar de drinks'], ['dj', 'DJ'], ['chopp-softbeer', 'Chopp Soft Beer'], ['chopp-germania', 'Chopp Germânia'], ['chopp-bh', 'Chopp Brahma / Heineken'],
     ['buffet', 'Buffet'], ['banda', 'Banda'], ['apresentacao', 'Estrutura para apresentação'], ['gerador', 'Gerador'], ['fotografia', 'Fotografia'],
     ['backdrop', 'Backdrop'], ['recreacao', 'Recreação'], ['inflaveis', 'Brinquedos infláveis'], ['sorvete', 'Carrinho de sorvete'],
     ['cabine', 'Cabine de fotos'], ['doces', 'Mesa de doces'], ['cafe', 'Café da manhã'], ['adicionais', '★ Itens adicionais contratados (visão rápida)']
@@ -2194,10 +2199,10 @@ body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.ht
         dj.artista = String(edv(dj.ed, 'nome') || '').trim(); dj.periodo = per(i === 1 ? 'dj' : 'dj2');
       }
     } else if (tipo.indexOf('chopp-') === 0) {
-      /* Germânia é um fornecedor; Brahma e Heineken são o mesmo fornecedor (a marca vai escrita em cada evento) */
-      const marcas = tipo === 'chopp-germania' ? ['germania'] : ['brahma', 'heineken'];
+      /* Soft Beer e Germânia são fornecedores distintos; Brahma e Heineken são o mesmo fornecedor (a marca vai escrita em cada evento) */
+      const marcas = tipo === 'chopp-softbeer' ? ['softbeer'] : tipo === 'chopp-germania' ? ['germania'] : ['brahma', 'heineken'];
       marcas.forEach(function (marca) {
-        const ids = { germania: ['b1', 'b2'], brahma: ['b3', 'b4'], heineken: ['b5', 'b6'] }[marca];
+        const ids = QE.IDS_CHOPP[marca];
         const inc30 = c.marca === marca ? c.b30 : 0, inc50 = c.marca === marca ? c.b50 : 0;
         const ex30 = (linha(ids[0]) || {}).on ? linha(ids[0]).qtd : 0, ex50 = (linha(ids[1]) || {}).on ? linha(ids[1]).qtd : 0;
         const t50 = inc50 + ex50, t30 = inc30 + ex30;
@@ -2551,9 +2556,9 @@ body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.ht
     let cards = '';
     const cardX = function (key, titulo, badge, body, bcls) { return exc[key] ? card(titulo, 'NÃO INCLUSO', body, 'gr', true) : card(titulo, badge, body, bcls); };
     cards += cardX('espaco', 'Espaço', 'INCLUSO', '<p>Espaço intimista em meio à natureza, equipado com lounges, mobiliário e estrutura completa para a realização do evento.</p>');
-    cards += cardX('buffet', 'Buffet', prem ? 'PREMIUM' : 'STANDARD', '<p>Cardápio ' + (prem ? 'Premium' : 'Standard') + ' (anexo) — ' + (cs.length > 1 ? 'opções escolhidas:' : 'opção escolhida:') + '</p>' + (cs.length > 1 ? '<p><b>Incluso 1 das opções abaixo escolhidas</b></p>' : '') + opts, 'gd');
+    cards += cardX('buffet', 'Buffet', prem ? 'PREMIUM' : 'STANDARD', '<p>Cardápio ' + (prem ? 'Premium' : 'Standard') + ' (anexo) — ' + (cs.length > 1 ? 'opções escolhidas:' : 'opção escolhida:') + '</p>' + (cs.length > 1 ? '<p><b>Está incluso apenas 1 (um) cardápio:</b> escolha 1 das opções marcadas abaixo para o seu evento. Não é possível combinar mais de uma.</p>' : '') + opts, 'gd');
     cards += cardX('bebidas', 'Bebidas não alcoólicas', 'INCLUSO', '<p>Água, suco e refrigerante durante todo o evento.</p>');
-    cards += cardX('chopp', 'Chopp ' + (c.troca ? c.troca.nome : 'Germânia'), 'INCLUSO', '<p><b style="font-weight:500">' + (barris.join(' + ') || '—') + '.</b> ' + (c.troca ? 'Troca da marca Germânia: a diferença de valor dos barris está em Serviços adicionais.' : 'Barris extras ficam em consignação e só são cobrados em caso de uso.') + '</p>');
+    cards += cardX('chopp', 'Chopp ' + QE.MARCAS_CHOPP[c.marca], 'INCLUSO', '<p><b style="font-weight:500">' + (barris.join(' + ') || '—') + '.</b> ' + (c.troca ? 'Troca da marca ' + c.troca.de + ': a diferença de valor dos barris está em Serviços adicionais.' : 'Barris extras ficam em consignação e só são cobrados em caso de uso.') + '</p>');
     if (prem) {
       const ouro = o.bar === 'ouro';
       cards += cardX('bar', 'Bar de drinks', 'INCLUSO', ouro
@@ -2617,8 +2622,9 @@ body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.ht
       if (g.g === 'A') b = L.map(linhaA).join('') + '<p class="nt">Valores por pessoa.</p>';
       else if (g.g === 'B') {
         const by = {}; L.forEach(function (l) { by[l.id] = l; });
-        b = '<table class="t3"><tr><th></th><th>GERMÂNIA</th><th>BRAHMA</th><th>HEINEKEN</th></tr>' +
-          '<tr><td>30 litros</td>' + priceTd(by.b1) + priceTd(by.b3) + priceTd(by.b5) + '</tr><tr><td>50 litros</td>' + priceTd(by.b2) + priceTd(by.b4) + priceTd(by.b6) + '</tr></table><p class="nt">Consignação disponível somente para a marca Germânia.</p>';
+        const sb = c.ref === 'softbeer';
+        b = '<table class="t3"><tr><th></th>' + (sb ? '<th>SOFT BEER</th>' : '') + '<th>GERMÂNIA</th><th>BRAHMA</th><th>HEINEKEN</th></tr>' +
+          '<tr><td>30 litros</td>' + (sb ? priceTd(by.b7) : '') + priceTd(by.b1) + priceTd(by.b3) + priceTd(by.b5) + '</tr><tr><td>50 litros</td>' + (sb ? priceTd(by.b8) : '') + priceTd(by.b2) + priceTd(by.b4) + priceTd(by.b6) + '</tr></table><p class="nt">Consignação disponível somente para ' + (sb ? 'as marcas Soft Beer e Germânia' : 'a marca Germânia') + '.</p>';
       } else if (g.g === 'C' || g.g === 'D') {
         const l = L[0];
         b = '<p><b style="font-weight:500">Cardápio:</b> anexo</p>' +
@@ -2656,7 +2662,7 @@ body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.ht
     let letraN = c.letraExtras.charCodeAt(0);
     const caixaExtra = function (titulo, corpo) { return '<div class="card oc on"><div class="ch"><b class="n">' + String.fromCharCode(letraN++) + '</b><b class="t">' + titulo + '</b><span class="badge">INCLUSO</span></div>' + corpo + '</div>'; };
     const caixas = [];
-    if (c.troca) caixas.push(caixaExtra('Troca de chopp', '<div class="row sel"><span>Germânia → ' + esc(c.troca.nome) + ' <small>— diferença por barril' + (c.troca.b50 ? ' · ' + c.troca.b50 + ' × 50 L (' + R(c.troca.d50) + ')' : '') + (c.troca.b30 ? ' · ' + c.troca.b30 + ' × 30 L (' + R(c.troca.d30) + ')' : '') + '</small></span><b>' + R(c.troca.valor) + '</b></div>'));
+    if (c.troca) caixas.push(caixaExtra('Troca de chopp', '<div class="row sel"><span>' + esc(c.troca.de) + ' → ' + esc(c.troca.nome) + ' <small>— diferença por barril' + (c.troca.b50 ? ' · ' + c.troca.b50 + ' × 50 L (' + R(c.troca.d50) + ')' : '') + (c.troca.b30 ? ' · ' + c.troca.b30 + ' × 30 L (' + R(c.troca.d30) + ')' : '') + '</small></span><b>' + R(c.troca.valor) + '</b></div>'));
     c.extras.forEach(function (x) {
       caixas.push(caixaExtra(esc(x.t || 'Serviço adicional'), '<div class="row sel"><span>' + (x.d ? esc(x.d) : '') + '</span><b>' + (x.q !== 1 ? '<small class="g">' + x.q + ' × ' + R(x.v) + '</small> ' : '') + R(x.total) + '</b></div>' +
         (x.subs.length ? '<ul class="sb">' + x.subs.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '')));
@@ -3731,7 +3737,9 @@ body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.ht
       N('Valor do pacote (R$)', 'orc.pacote') +
       '<div class="g2">' + N('Café da manhã (R$/pessoa)', 'orc.cafe') + N('Mesa de doces (R$/pessoa)', 'orc.doces') + '</div>' +
       '<div class="g2">' + N('Barris de 50 L (qtd)', 'orc.b50') + N('Barris de 30 L (qtd)', 'orc.b30') + '</div>' +
-      S('Marca do chopp (padrão: Germânia)', 'orc.chopp', [['germania', 'Germânia (padrão)'], ['brahma', 'Brahma'], ['heineken', 'Heineken']]) + '<p class="hint" id="trocaInfo"></p>' +
+      (cur.orc && cur.orc.choppRef === 'softbeer'
+        ? S('Marca do chopp (padrão: Soft Beer)', 'orc.chopp', [['softbeer', 'Soft Beer (padrão)'], ['germania', 'Germânia (opcional)'], ['brahma', 'Brahma'], ['heineken', 'Heineken']])
+        : S('Marca do chopp (padrão: Germânia)', 'orc.chopp', [['germania', 'Germânia (padrão)'], ['brahma', 'Brahma'], ['heineken', 'Heineken']])) + '<p class="hint" id="trocaInfo"></p>' +
       '<p class="hint">Campo vazio = valor automático da tabela (aparece em cinza). Digite para sobrescrever.</p>' +
       '<button class="btn sm" id="resetVals" type="button">Voltar valores para a tabela</button>' +
       '<h4 class="sh">Dados gerais</h4>' +
@@ -4147,7 +4155,7 @@ body.cv-guest #tabs { display: none !important; } body.cv-guest a[href="index.ht
       });
     }
     const ti = $('#trocaInfo');
-    if (ti) ti.textContent = c.troca ? 'Diferença cobrada (aparece em Serviços adicionais): ' + QE.brl(c.troca.valor) + (c.troca.b50 ? ' · ' + c.troca.b50 + ' × 50 L (' + QE.brl(c.troca.d50) + ' cada)' : '') + (c.troca.b30 ? ' · ' + c.troca.b30 + ' × 30 L (' + QE.brl(c.troca.d30) + ' cada)' : '') : 'Germânia: sem custo adicional.';
+    if (ti) ti.textContent = c.troca ? 'Diferença cobrada (aparece em Serviços adicionais): ' + QE.brl(c.troca.valor) + (c.troca.b50 ? ' · ' + c.troca.b50 + ' × 50 L (' + QE.brl(c.troca.d50) + ' cada)' : '') + (c.troca.b30 ? ' · ' + c.troca.b30 + ' × 30 L (' + QE.brl(c.troca.d30) + ' cada)' : '') : QE.MARCAS_CHOPP[c.ref] + ': sem custo adicional.';
     const fx = c.faixa;
     $('#faixaInfo').textContent = fx.acima ? 'Acima da maior faixa da tabela: usando a de ' + fx.q + ' pessoas. Confira os valores.' :
       fx.abaixo ? 'Abaixo da menor faixa da tabela: usando a de ' + fx.q + ' pessoas.' :
