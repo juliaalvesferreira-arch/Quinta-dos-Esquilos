@@ -78,6 +78,38 @@ p { margin: 0 0 1em; }
 .hero-sub a:hover { color: var(--gold); }
 .hero-img { background: url(noite.jpg) center/cover no-repeat; min-height: 340px; }
 
+/* abertura */
+.top .lg-m { display: none; }
+.v-geral .top { background: rgba(247, 243, 236, .96); box-shadow: 0 1px 0 rgba(194, 160, 104, .45); }
+.v-geral .top nav a { color: var(--ink); } .v-geral .top nav a:hover { color: var(--gold-d); }
+.v-geral .top .lg-d { display: none; } .v-geral .top .lg-m { display: block; }
+.ab { position: relative; padding-top: 74px; background: var(--paper); overflow: hidden; }
+.ab-f { position: relative; height: max(400px, calc(100svh - 374px)); background: var(--espresso); }
+.ab-f img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; opacity: 0; transition: opacity 1.6s ease; }
+.ab-f img.on { opacity: 1; }
+.ab-f .p-n { object-position: 62% 78%; }
+.ab-p { position: absolute; z-index: 2; right: clamp(12px, 3vw, 36px); bottom: 118px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(37, 19, 11, .55); color: var(--paper); display: grid; place-items: center; cursor: pointer; }
+.ab-p .i-t, .ab-p.parado .i-p { display: none; } .ab-p.parado .i-t { display: block; }
+.ab-t { position: relative; z-index: 1; margin-top: -92px; padding: 62px 22px clamp(44px, 5vw, 68px); text-align: center; }
+.ab-t::before, .ab-t::after { content: ''; position: absolute; z-index: -1; left: -6%; right: -6%; top: 0; bottom: 0; border-radius: 50% 50% 0 0 / 104px 104px 0 0; background: var(--paper); }
+.ab-t::after { top: 13px; bottom: -4px; background: none; border: 1.5px solid var(--gold); }
+.ab h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 500; font-size: clamp(2.7rem, 5.4vw, 4.5rem); line-height: 1.02; max-width: 19em; margin: 0 auto; text-wrap: balance; }
+.ab-l { margin: 16px auto 26px; font-size: 1.14rem; color: #4a3a2d; max-width: 46ch; text-wrap: balance; }
+.ce { background: var(--paper); padding: clamp(8px, 1.4vw, 20px) 0 clamp(48px, 6vw, 84px); }
+.ce h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 500; font-size: clamp(2.5rem, 4.6vw, 3.8rem); line-height: 1.04; text-align: center; margin: 0 0 clamp(26px, 3.4vw, 44px); }
+.ce-g { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.ce-g a { display: flex; flex-direction: column; text-decoration: none; color: var(--ink); background: #fffdf9; border: 1px solid #dccdb0; border-radius: 14px; overflow: hidden; }
+.ce-g .dq { background: #3b2517; border-color: #3b2517; color: var(--paper); }
+.ce-g img { width: 100%; height: auto; aspect-ratio: 1 / 1.08; object-fit: cover; transition: opacity .3s; }
+.ce-t { display: flex; flex-direction: column; flex: 1; justify-content: space-between; gap: 16px; padding: 20px 18px 18px; text-align: center; }
+.ce-t b { font-family: var(--serif); font-weight: 400; font-size: 1.5rem; line-height: 1.15; }
+.ce-t .btn { padding: 15px 10px; text-align: center; }
+.ce-g a:hover .btn { background: #d4b27c; } .ce-g a:hover img { opacity: .88; }
+@media (max-width: 900px) { .ce-g { grid-template-columns: 1fr 1fr; gap: 12px; } }
+@media (max-width: 600px) { .ce-t { padding: 14px 10px 10px; gap: 12px; } .ce-t b { font-size: 1.28rem; } .ce-t .btn { font-size: .92rem; padding: 15px 4px; } }
+@media (max-width: 600px) { .bn1 p { text-wrap: balance; } .ab { padding-top: 62px; } .ab-f { height: max(300px, 46svh); } .ab-t { padding-top: 54px; margin-top: -76px; } .ab-t::before, .ab-t::after { left: -12%; right: -12%; border-radius: 50% 50% 0 0 / 78px 78px 0 0; } .ab-p { bottom: 92px; } .ab-t .btn-lg { width: 100%; max-width: 340px; } }
+@media (prefers-reduced-motion: reduce) { .ab-f img, .ce-g img { transition: none; } }
+
 /* banners de casamento (início) */
 .bn h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 500; line-height: 1.04; text-wrap: balance; }
 .bn-b { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -474,7 +506,7 @@ img[src="cha-premium-convidados.jpg"] { object-position: center 78%; }
 <body class="v-geral">
 
 <header class="top">
-  <a class="brand" href="#inicio" data-nav="geral" aria-label="Quinta dos Esquilos — início"><img src="logo-dourado.png" alt="Quinta dos Esquilos — Espaço de eventos"></a>
+  <a class="brand" href="#inicio" data-nav="geral" aria-label="Quinta dos Esquilos — início"><img class="lg-d" src="logo-dourado.png" alt="Quinta dos Esquilos — Espaço de eventos"><img class="lg-m" src="logo-marrom.png" alt="Quinta dos Esquilos — Espaço de eventos"></a>
   <nav class="n-geral" aria-label="Principal">
     <a href="#sobre">Sobre nós</a>
     <a href="#espaco">O espaço</a>
@@ -530,15 +562,30 @@ img[src="cha-premium-convidados.jpg"] { object-position: center 78%; }
 <!-- ======================= GERAL ======================= -->
 <div id="view-geral" class="view">
 
-  <section id="inicio" class="hero">
-    <div class="hero-txt">
-      <img class="hero-logo" src="logo-dourado.png" alt="Quinta dos Esquilos — Espaço de eventos">
-      <h1>Tudo que você procura para o seu evento ser inesquecível</h1>
-      <p class="lead">Mais de 22.000&nbsp;m² de natureza em Cotia, com equipe própria do buffet à decoração.</p>
-      <button class="btn btn-gold btn-xl" type="button" data-open-form>Solicitar orçamento</button>
-      <p class="hero-sub"><a href="#sobre">Conheça a Quinta dos Esquilos</a></p>
+  <section id="inicio" class="ab">
+    <div class="ab-f" id="abFotos">
+      <img class="on" src="inicio-piscina.jpg" alt="Piscina e bar da Quinta dos Esquilos entre as árvores" fetchpriority="high">
+      <img data-src="inicio-salao.jpg" alt="Salão coberto com mesas postas e flores vermelhas">
+      <img class="p-n" data-src="inicio-noivos.jpg" alt="Noivos abraçados diante do bambuzal da Quinta">
+      <button type="button" class="ab-p" id="abPausa" aria-label="Pausar as fotos"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path class="i-p" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/><path class="i-t" d="M8 5l11 7-11 7z"/></svg></button>
     </div>
-    <div class="hero-img" role="img" aria-label="Gazebo iluminado entre árvores à noite na Quinta dos Esquilos"></div>
+    <div class="ab-t">
+      <h1>Tudo que você procura para o seu evento ser inesquecível</h1>
+      <p class="ab-l">Mais de 22.000&nbsp;m² de natureza em Cotia, com equipe própria do buffet à decoração.</p>
+      <button class="btn btn-gold btn-lg" type="button" data-open-form>Solicitar orçamento</button>
+    </div>
+  </section>
+
+  <section class="ce" aria-labelledby="ceT">
+    <div class="wrap">
+      <h2 id="ceT">O que vamos celebrar?</h2>
+      <div class="ce-g">
+        <a class="dq" href="#casamento" data-nav="cas"><img src="home-casamento.jpg" alt="" width="300" height="360"><span class="ce-t"><b>Casamento</b><span class="btn btn-gold">Ver casamento</span></span></a>
+        <a class="dq" href="#corporativo" data-nav="corp"><img src="depoimentos.jpg" alt="" width="300" height="360"><span class="ce-t"><b>Corporativo</b><span class="btn btn-gold">Ver corporativo</span></span></a>
+        <a href="#aniversario" data-nav="aniv"><img src="mesadoces1.jpg" alt="" width="300" height="360"><span class="ce-t"><b>Aniversário</b><span class="btn btn-gold">Ver aniversário</span></span></a>
+        <a href="#cha" data-nav="cha"><img src="deco4.jpg" alt="" width="300" height="360"><span class="ce-t"><b>Chá de bebê</b><span class="btn btn-gold">Ver chá de bebê</span></span></a>
+      </div>
+    </div>
   </section>
 
   <!-- banner de casamento 1 -->
@@ -580,7 +627,7 @@ img[src="cha-premium-convidados.jpg"] { object-position: center 78%; }
           <h3 class="it">Cerimônia ao ar livre</h3><p>O caminho no gramado, as flores e a mata como cenário.<small>Foto: rosamecanica.com.br</small></p>
         </a>
         <a href="#w-decoracao">
-          <div class="arco"><img src="home-decoracao.jpg" alt="Mesa de doces com bolo, arranjos laranja e plantas suspensas" loading="lazy" decoding="async"></div>
+          <div class="arco"><img src="home-decoracao-mesa.jpg" onerror="this.onerror=null;this.src='deco2.jpg'" alt="Mesa de doces com bolo, arranjos laranja e plantas suspensas" loading="lazy" decoding="async"></div>
           <h3 class="it">Decoração</h3><p>Decoradora e florista próprias, com um projeto só para o casal.</p>
         </a>
         <a href="#w-decoracao">
@@ -2972,6 +3019,28 @@ img[src="cha-premium-convidados.jpg"] { object-position: center 78%; }
   });
 })();
 
+</script>
+<script>
+(function () {
+  var cx = document.getElementById('abFotos'), bt = document.getElementById('abPausa');
+  if (!cx || !bt) return;
+  var fotos = cx.querySelectorAll('img'), at = 0, timer = null, mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function proxima() {
+    var n = at;
+    for (var k = 0; k < fotos.length; k++) { n = (n + 1) % fotos.length; if (fotos[n].complete && fotos[n].naturalWidth) break; }
+    if (n === at) return;
+    fotos[at].classList.remove('on'); fotos[n].classList.add('on'); at = n;
+  }
+  function tocar(sim) {
+    clearInterval(timer); timer = sim ? setInterval(proxima, 6000) : null;
+    bt.classList.toggle('parado', !sim); bt.setAttribute('aria-label', sim ? 'Pausar as fotos' : 'Passar as fotos');
+  }
+  bt.addEventListener('click', function () { if (!timer) proxima(); tocar(!timer); });
+  window.addEventListener('load', function () {
+    Array.prototype.forEach.call(cx.querySelectorAll('img[data-src]'), function (i) { i.src = i.getAttribute('data-src'); });
+    tocar(!mq.matches);
+  });
+})();
 </script>
 </body>
 </html>
