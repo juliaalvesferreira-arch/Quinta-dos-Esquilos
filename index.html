@@ -78,6 +78,27 @@ p { margin: 0 0 1em; }
 .hero-sub a:hover { color: var(--gold); }
 .hero-img { background: url(noite.jpg) center/cover no-repeat; min-height: 340px; }
 
+/* menu lateral */
+.view { overflow-x: clip; }
+.mlat-b { display: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: transparent; color: var(--linen); cursor: pointer; place-items: center; flex: none; }
+.v-geral .top .mlat-b, .mlat .mlat-b { color: var(--ink); }
+.mlat { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(330px, 86vw); height: 100vh; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 14px 22px 32px; background: var(--paper); color: var(--ink); overflow-y: auto; overscroll-behavior: contain; }
+.mlat[open] { animation: mnE .28s ease-out; }
+.mlat::backdrop { background: rgba(22, 13, 6, .55); }
+@keyframes mnE { from { transform: translateX(100%); } }
+.mlat-t { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.mlat-t img { width: 88px; height: auto; } .mlat .mlat-b { display: grid; margin-right: -8px; }
+.mlat-h { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 500; font-size: 1.5rem; line-height: 1.1; color: var(--gold-d); margin: 22px 0 6px; }
+.mlat nav a { display: flex; align-items: center; min-height: 48px; border-bottom: 1px solid #e2d8c6; text-decoration: none; font-size: 1.08rem; }
+.mlat nav a:hover { color: var(--gold-d); }
+.mlat .btn { width: 100%; margin-top: 28px; text-align: center; }
+body.menu-on { overflow: hidden; }
+@media (max-width: 1000px) { .top .mlat-b { display: grid; margin-right: -8px; } .top { gap: 10px; } }
+@media (prefers-reduced-motion: reduce) { .mlat[open] { animation: none; } }
+.sb { text-align: center; padding-top: 0; }
+.sb .wrap::before { content: ''; display: block; width: 72px; height: 1.5px; background: var(--gold); margin: 0 auto clamp(40px, 5vw, 64px); }
+.sb p { max-width: 58ch; margin-left: auto; margin-right: auto; text-wrap: balance; } .sb .intro { margin-bottom: 1em; } .sb .pull { margin-bottom: 0; }
+
 /* abertura */
 .top .lg-m { display: none; }
 .v-geral .top { background: rgba(247, 243, 236, .96); box-shadow: 0 1px 0 rgba(194, 160, 104, .45); }
@@ -168,7 +189,7 @@ p { margin: 0 0 1em; }
 }
 
 /* seções */
-.view > section { scroll-margin-top: 70px; }
+.view > section { scroll-margin-top: -12px; }
 .sec { padding: clamp(60px, 8vw, 110px) 0; }
 .wrap { width: min(1120px, 100% - 40px); margin: 0 auto; }
 .wrap.two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
@@ -508,9 +529,9 @@ img[src="cha-premium-convidados.jpg"] { object-position: center 78%; }
 <header class="top">
   <a class="brand" href="#inicio" data-nav="geral" aria-label="Quinta dos Esquilos — início"><img class="lg-d" src="logo-dourado.png" alt="Quinta dos Esquilos — Espaço de eventos"><img class="lg-m" src="logo-marrom.png" alt="Quinta dos Esquilos — Espaço de eventos"></a>
   <nav class="n-geral" aria-label="Principal">
+    <a href="#servicos">Serviços</a>
     <a href="#sobre">Sobre nós</a>
     <a href="#espaco">O espaço</a>
-    <a href="#servicos">Serviços</a>
     <a href="#eventos">Eventos</a>
     <a href="#depoimentos">Depoimentos</a>
     <a href="#contato">Contato</a>
@@ -556,7 +577,22 @@ img[src="cha-premium-convidados.jpg"] { object-position: center 78%; }
     <a href="#ch-complementares">Complementares</a>
   </nav>
   <button class="btn btn-gold" type="button" data-open-form>Solicitar orçamento</button>
+  <button class="mlat-b" type="button" id="mnAbre" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3.5 7h17M3.5 12h17M3.5 17h17"/></svg><span class="sr">Abrir menu</span></button>
 </header>
+
+<dialog class="mlat" id="mn" aria-label="Menu do site">
+  <div class="mlat-t"><img src="logo-marrom.png" alt="Quinta dos Esquilos" width="900" height="623"><button type="button" class="mlat-b" id="mnFecha"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr">Fechar menu</span></button></div>
+  <p class="mlat-h" id="mnTit">Nesta página</p>
+  <nav id="mnPag" aria-labelledby="mnTit"></nav>
+  <p class="mlat-h" id="mnEv">Escolha o seu evento</p>
+  <nav aria-labelledby="mnEv">
+    <a href="#casamento" data-nav="cas">Casamento</a>
+    <a href="#corporativo" data-nav="corp">Corporativo</a>
+    <a href="#aniversario" data-nav="aniv">Aniversário</a>
+    <a href="#cha" data-nav="cha">Chá de bebê</a>
+  </nav>
+  <button class="btn btn-gold btn-lg" type="button" data-open-form>Solicitar orçamento</button>
+</dialog>
 
 <main>
 <!-- ======================= GERAL ======================= -->
@@ -603,15 +639,30 @@ img[src="cha-premium-convidados.jpg"] { object-position: center 78%; }
     </div>
   </section>
 
-  <section id="sobre" class="sec">
-    <div class="wrap two">
-      <div>
-        <h2>Sobre nós</h2>
-        <p class="intro">O espaço Quinta dos Esquilos é o lugar ideal para você que deseja celebrar os momentos especiais da vida.</p>
-        <p>Com um conceito exótico e intimista, o local conta com mais de 22.000&nbsp;m² de entretenimento para todas as idades, além de diversas opções de serviços.</p>
-        <p class="pull">Estrutura completa com equipe própria, preparada para atender cada detalhe do seu evento com excelência.</p>
+  <section id="servicos" class="sec">
+    <div class="wrap">
+      <h2>Nossos serviços</h2>
+      <p class="intro">Mão de obra própria e as melhores marcas, para o seu evento ter uma experiência única.</p>
+      <div class="svc">
+        <article><h3>Buffet</h3><p>Equipe própria, variedades gastronômicas, qualidade e apresentação.</p></article>
+        <article><h3>Bar de drinks</h3><p>Bartenders experientes, amplo cardápio, drinks tradicionais e autorais.</p></article>
+        <article><h3>Confeitaria</h3><p>Confeiteira especializada, cardápio personalizado, doces e bolos.</p></article>
+        <article><h3>Chopp</h3><p>Soft Beer, Germânia, Brahma ou Heineken.</p></article>
+        <article><h3>Banda e DJ</h3><p>Sertanejo e diversos estilos, samba e pagode, pop rock. DJ conforme o perfil do cliente, com som e iluminação.</p></article>
+        <article><h3>Decoração</h3><p>Decoradora e florista próprias. Projetos únicos.</p></article>
+        <article><h3>Mini arvorismo</h3><p>Para adultos e crianças, com monitores.</p></article>
+        <article><h3>Cabine de fotos</h3><p>Túnel de LED infinito.</p></article>
+        <article><h3>Diversos</h3><p>Carrinho de sorvete, recreadores, cama elástica, brinquedos infláveis, touro mecânico e backdrop.</p></article>
       </div>
-      <img class="ph r" src="piscina.jpg" alt="Piscina com deck e pergolado" loading="lazy">
+    </div>
+  </section>
+
+  <section id="sobre" class="sec sb">
+    <div class="wrap">
+      <h2>Sobre nós</h2>
+      <p class="intro">O espaço Quinta dos Esquilos é o lugar ideal para você que deseja celebrar os momentos especiais da vida.</p>
+      <p>Com um conceito exótico e intimista, o local conta com mais de 22.000&nbsp;m² de entretenimento para todas as idades, além de diversas opções de serviços.</p>
+      <p class="pull">Estrutura completa com equipe própria, preparada para atender cada detalhe do seu evento com excelência.</p>
     </div>
   </section>
 
@@ -670,23 +721,6 @@ img[src="cha-premium-convidados.jpg"] { object-position: center 78%; }
     </div>
   </section>
 
-  <section id="servicos" class="sec">
-    <div class="wrap">
-      <h2>Nossos serviços</h2>
-      <p class="intro">Mão de obra própria e as melhores marcas, para o seu evento ter uma experiência única.</p>
-      <div class="svc">
-        <article><h3>Buffet</h3><p>Equipe própria, variedades gastronômicas, qualidade e apresentação.</p></article>
-        <article><h3>Bar de drinks</h3><p>Bartenders experientes, amplo cardápio, drinks tradicionais e autorais.</p></article>
-        <article><h3>Confeitaria</h3><p>Confeiteira especializada, cardápio personalizado, doces e bolos.</p></article>
-        <article><h3>Chopp</h3><p>Soft Beer, Germânia, Brahma ou Heineken.</p></article>
-        <article><h3>Banda e DJ</h3><p>Sertanejo e diversos estilos, samba e pagode, pop rock. DJ conforme o perfil do cliente, com som e iluminação.</p></article>
-        <article><h3>Decoração</h3><p>Decoradora e florista próprias. Projetos únicos.</p></article>
-        <article><h3>Mini arvorismo</h3><p>Para adultos e crianças, com monitores.</p></article>
-        <article><h3>Cabine de fotos</h3><p>Túnel de LED infinito.</p></article>
-        <article><h3>Diversos</h3><p>Carrinho de sorvete, recreadores, cama elástica, brinquedos infláveis, touro mecânico e backdrop.</p></article>
-      </div>
-    </div>
-  </section>
 
   <section id="eventos" class="sec sec-linen">
     <div class="wrap">
@@ -3040,6 +3074,26 @@ img[src="cha-premium-convidados.jpg"] { object-position: center 78%; }
     Array.prototype.forEach.call(cx.querySelectorAll('img[data-src]'), function (i) { i.src = i.getAttribute('data-src'); });
     tocar(!mq.matches);
   });
+})();
+</script>
+<script>
+(function () {
+  var m = document.getElementById('mn'), abre = document.getElementById('mnAbre'), pag = document.getElementById('mnPag');
+  if (!m || !abre) return;
+  if (!m.showModal) { m.showModal = function () { m.setAttribute('open', ''); }; m.close = function () { m.removeAttribute('open'); document.body.classList.remove('menu-on'); }; }
+  function fechar() { if (m.hasAttribute('open')) m.close(); }
+  abre.addEventListener('click', function () {
+    pag.innerHTML = '';
+    Array.prototype.forEach.call(document.querySelectorAll('.top nav'), function (n) {
+      if (document.body.classList.contains(n.className.replace('n-', 'v-'))) Array.prototype.forEach.call(n.children, function (a) { pag.appendChild(a.cloneNode(true)); });
+    });
+    m.showModal(); m.scrollTop = 0; document.body.classList.add('menu-on');
+  });
+  m.addEventListener('close', function () { document.body.classList.remove('menu-on'); });
+  m.addEventListener('click', function (e) {
+    if (e.target === m) { var c = m.getBoundingClientRect(); if (e.clientX < c.left) fechar(); return; }
+    if (e.target.closest('a, button')) fechar();
+  }, true);
 })();
 </script>
 </body>
