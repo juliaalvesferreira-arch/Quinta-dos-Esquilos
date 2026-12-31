@@ -21,7 +21,7 @@
 <meta name="twitter:image" content="https://www.quintadosesquilos.com.br/og-quinta.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Marcellus&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Hanken+Grotesk:wght@400;500;700&family=Marcellus&display=swap" rel="stylesheet">
 <style>
 [hidden] { display: none !important; }
 /* Quinta dos Esquilos — paleta da apresentação corporativa */
@@ -77,6 +77,63 @@ p { margin: 0 0 1em; }
 .hero-sub a { color: #b5a796; text-underline-offset: 4px; }
 .hero-sub a:hover { color: var(--gold); }
 .hero-img { background: url(noite.jpg) center/cover no-repeat; min-height: 340px; }
+
+/* banners de casamento (início) */
+.bn h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 500; line-height: 1.04; text-wrap: balance; }
+.bn-b { display: flex; flex-wrap: wrap; gap: 12px; }
+.bn1 { background: var(--linen); padding: clamp(44px, 5vw, 68px) 0 0; overflow: hidden; }
+.bn1 .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(28px, 6vw, 84px); align-items: center; }
+.bn1 h2 { font-size: clamp(2.7rem, 5.2vw, 4.3rem); }
+.bn1 p { font-size: 1.12rem; color: #4a3a2d; margin: 18px 0 28px; max-width: 42ch; }
+.bn1-t { padding-bottom: clamp(44px, 5vw, 68px); }
+.arco { padding: 12px 12px 0; border: 1.5px solid var(--gold); border-bottom: 0; border-radius: 999px 999px 0 0; width: 100%; max-width: 410px; justify-self: end; align-self: end; }
+.arco img { width: 100%; height: auto; aspect-ratio: 1 / 1.12; object-fit: cover; object-position: 50% 76%; border-radius: 999px 999px 0 0; }
+.bn2 { position: relative; color: var(--paper); background: var(--espresso); }
+.bn2 > img { width: 100%; height: 440px; object-fit: cover; object-position: 50% 62%; }
+.bn2-t { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px 22px; background: rgba(37, 19, 11, .5); }
+.bn2 h2 { font-size: clamp(2.5rem, 5vw, 4rem); }
+.bn2 p { font-size: 1.12rem; margin: 14px 0 26px; max-width: 46ch; }
+.wc { background: var(--linen); }
+.wc-h { text-align: center; }
+.wc-h h2 { font-size: clamp(2.6rem, 5vw, 4rem); }
+.wc-h p { margin: 14px auto 0; font-size: 1.15rem; color: #4a3a2d; max-width: 52ch; }
+.wc-g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 52px clamp(20px, 3.4vw, 44px); margin-top: 52px; }
+.wc-g a { text-decoration: none; text-align: center; display: block; }
+.wc-g .arco { padding: 9px 9px 0; }
+.wc-g .arco img { aspect-ratio: 4 / 5; }
+.wc-g h3 { font-size: 2.1rem; margin: 20px 0 6px; }
+.wc-g a:hover h3 { color: var(--gold-d); }
+.wc-g p { margin: 0 auto; max-width: 30ch; color: #4a3a2d; font-size: 1rem; }
+.wn { position: relative; background: #160d06; color: var(--paper); }
+.wn img { width: 100%; height: min(78vh, 700px); object-fit: cover; object-position: 50% 80%; }
+.wn div { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; padding: clamp(36px, 6vw, 72px) 22px 0; background: linear-gradient(to bottom, rgba(22, 13, 6, .82), rgba(22, 13, 6, .58) 38%, rgba(22, 13, 6, 0) 72%); }
+.wn h2 { font-size: clamp(2.6rem, 5.4vw, 4.4rem); }
+.wn p { margin: 14px 0 0; font-size: 1.15rem; max-width: 46ch; }
+.it { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 500; line-height: 1.04; }
+.wc-g .arco { max-width: none; } .wc-g .arco img { object-position: 50% 50%; }
+.wc-g small { display: block; margin-top: 4px; font-size: .78rem; color: #6a5b4a; }
+@media (max-width: 1000px) { .wc-g { grid-template-columns: 1fr 1fr; gap: 38px 18px; } }
+@media (max-width: 600px) { .wc-g h3 { font-size: 1.65rem; margin-top: 14px; } .wc-g p { font-size: .94rem; } .wn img { height: 560px; } }
+.evt-duo { grid-column: span 4; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.evt-duo .evt-card { background: var(--espresso); color: var(--linen); outline: 2px solid var(--gold); outline-offset: -2px; }
+.evt-duo .evt-card img { height: 250px; }
+.evt-duo .evt-card > div { padding: 24px 26px 28px; }
+.evt-duo h3 { font-size: 1.8rem; }
+.evt-duo .evt-card p { color: #d9cfc1; font-size: 1.02rem; }
+.evt-duo .more { color: var(--gold); text-decoration: none; }
+.evt-duo .more::after { content: ' ›'; }
+.evt.v2 { grid-template-columns: repeat(12, 1fr); } .evt.v2 > * { grid-column: span 4; } .evt.v2 > .evt-duo { grid-column: 1 / -1; }
+@media (max-width: 1000px) { .evt.v2 { grid-template-columns: 1fr 1fr; } .evt.v2 > * { grid-column: auto; } }
+@media (max-width: 760px) {
+  .bn1 .wrap { grid-template-columns: 1fr; gap: 26px; text-align: center; }
+  .bn1-t { padding: 0; } .bn1 p { margin: 14px auto 24px; } .bn-b { justify-content: center; }
+  .arco { justify-self: center; max-width: 330px; }
+  .bn2 > img { height: 460px; }
+}
+@media (max-width: 600px) {
+  .evt.v2, .evt-duo { grid-template-columns: 1fr; } .evt-duo .evt-card img { height: 200px; }
+  .bn-b .btn { width: 100%; text-align: center; }
+}
 
 /* seções */
 .view > section { scroll-margin-top: 70px; }
@@ -484,6 +541,21 @@ img[src="cha-premium-convidados.jpg"] { object-position: center 78%; }
     <div class="hero-img" role="img" aria-label="Gazebo iluminado entre árvores à noite na Quinta dos Esquilos"></div>
   </section>
 
+  <!-- banner de casamento 1 -->
+  <section class="bn bn1" aria-label="Casamentos">
+    <div class="wrap">
+      <div class="bn1-t">
+        <h2>Imagine casar em um lugar assim</h2>
+        <p>Cerimônia ao ar livre, decoração, buffet, bar e música no mesmo lugar, com uma equipe que cuida de cada detalhe com vocês.</p>
+        <div class="bn-b">
+          <a class="btn btn-gold btn-lg" href="#casamento">Conhecer o casamento</a>
+          <button class="btn btn-line-d btn-lg" type="button" data-open-form="casamento">Pedir orçamento</button>
+        </div>
+      </div>
+      <div class="arco"><img src="home-casamento.jpg" alt="Noivos de mãos dadas sob uma chuva de pétalas vermelhas, entre os convidados" width="1122" height="1356" loading="lazy" decoding="async"></div>
+    </div>
+  </section>
+
   <section id="sobre" class="sec">
     <div class="wrap two">
       <div>
@@ -494,6 +566,46 @@ img[src="cha-premium-convidados.jpg"] { object-position: center 78%; }
       </div>
       <img class="ph r" src="piscina.jpg" alt="Piscina com deck e pergolado" loading="lazy">
     </div>
+  </section>
+
+  <section id="casar" class="sec wc">
+    <div class="wrap">
+      <div class="wc-h">
+        <h2 class="it">Um casamento completo</h2>
+        <p>Com a tranquilidade de ter tudo no mesmo lugar e uma equipe que cuida de cada detalhe com vocês.</p>
+      </div>
+      <div class="wc-g">
+        <a href="#w-cerimonia">
+          <div class="arco"><img src="home-cerimonia-noivos.jpg" alt="Noivos caminhando entre os convidados na cerimônia ao ar livre, com bolhas de sabão e árvores ao fundo" loading="lazy" decoding="async"></div>
+          <h3 class="it">Cerimônia ao ar livre</h3><p>O caminho no gramado, as flores e a mata como cenário.<small>Foto: rosamecanica.com.br</small></p>
+        </a>
+        <a href="#w-decoracao">
+          <div class="arco"><img src="home-decoracao.jpg" alt="Mesa de doces com bolo, arranjos laranja e plantas suspensas" loading="lazy" decoding="async"></div>
+          <h3 class="it">Decoração</h3><p>Decoradora e florista próprias, com um projeto só para o casal.</p>
+        </a>
+        <a href="#w-decoracao">
+          <div class="arco"><img src="home-mesas.jpg" alt="Mesa redonda com arranjo alto de flores vermelhas, taças e sousplats dourados" loading="lazy" decoding="async"></div>
+          <h3 class="it">Mesas dos convidados</h3><p>Toalhas, sousplats, taças e flores na paleta de vocês.</p>
+        </a>
+        <a href="#w-gastronomia">
+          <div class="arco"><img src="home-buffet.jpg" alt="Mesa do buffet com saladas, pratos quentes e arranjo tropical" loading="lazy" decoding="async"></div>
+          <h3 class="it">Buffet próprio</h3><p>Nossa equipe prepara e serve o cardápio que vocês escolherem.</p>
+        </a>
+        <a href="#w-gastronomia">
+          <div class="arco"><img src="home-bolo.jpg" alt="Bolo de quatro andares com rosas vermelhas entre as árvores" loading="lazy" decoding="async"></div>
+          <h3 class="it">Bolo e doces</h3><p>Confeiteira especializada, com bolo e doces personalizados.</p>
+        </a>
+        <a href="#w-bar">
+          <div class="arco"><img src="home-bar.jpg" alt="Balcão do bar com frutas, flores brancas e garrafas, com o jardim ao fundo" loading="lazy" decoding="async"></div>
+          <h3 class="it">Bar de drinks</h3><p>Bartenders experientes, drinks clássicos e autorais.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wn" aria-label="Festa à noite">
+    <img src="home-noite.jpg" alt="Pista iluminada ao lado da piscina, à noite, entre as árvores" loading="lazy" decoding="async">
+    <div><h2 class="it">Quando anoitece, tudo se ilumina</h2><p>DJ com som e iluminação, ou banda ao vivo, e hospedagem para até 16 pessoas depois da festa.</p></div>
   </section>
 
   <section id="espaco" class="sec sec-dark">
@@ -533,15 +645,17 @@ img[src="cha-premium-convidados.jpg"] { object-position: center 78%; }
     <div class="wrap">
       <h2>Eventos que fazemos</h2>
       <p class="intro">Cada celebração ganha um projeto próprio. Escolha o tipo de evento para conhecer as opções.</p>
-      <div class="evt">
-        <a class="evt-card evt-main" href="#corporativo" data-nav="corp">
-          <img src="depoimentos.jpg" alt="Equipe reunida na piscina durante confraternização" loading="lazy">
-          <div><h3>Corporativo</h3><p>Confraternizações de fim de ano e eventos temáticos para empresas. Pacotes, cardápios, bar, decoração e atrações.</p><span class="more">Ver pacotes e cardápios</span></div>
-        </a>
-        <a class="evt-card" href="#casamento" data-nav="cas">
-          <img src="mesa.jpg" alt="Mesa posta com flores" loading="lazy">
-          <div><h3>Casamento</h3><p>Cerimônia e festa em meio à natureza. Decoração, buffet, bar, música e estadia.</p><span class="more">Ver o casamento</span></div>
-        </a>
+      <div class="evt v2">
+        <div class="evt-duo">
+          <a class="evt-card" href="#corporativo" data-nav="corp">
+            <img src="depoimentos.jpg" alt="Equipe reunida na piscina durante confraternização" loading="lazy">
+            <div><h3>Corporativo</h3><p>Confraternizações de fim de ano e eventos temáticos para empresas. Pacotes, cardápios, bar, decoração e atrações.</p><span class="more">Ver pacotes e cardápios</span></div>
+          </a>
+          <a class="evt-card" href="#casamento" data-nav="cas">
+            <img src="mesa.jpg" alt="Mesa posta com flores" loading="lazy">
+            <div><h3>Casamento</h3><p>Cerimônia e festa em meio à natureza. Decoração, buffet, bar, música e estadia.</p><span class="more">Ver o casamento</span></div>
+          </a>
+        </div>
         <a class="evt-card" href="#aniversario" data-nav="aniv">
           <img src="mesadoces1.jpg" alt="Mesa de doces decorada com flores" loading="lazy">
           <div><h3>Aniversário</h3><p>Para todas as idades, com buffet, doces e atrações.</p><span class="more">Ver o aniversário</span></div>
@@ -555,6 +669,16 @@ img[src="cha-premium-convidados.jpg"] { object-position: center 78%; }
           <div><h3>Outros eventos</h3><p>Formaturas, encontros de família e outras ocasiões.</p><a class="more" href="#contato" data-wa="Olá! Gostaria de saber mais sobre eventos na Quinta dos Esquilos.">Falar com a gente</a></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- banner de casamento 2 -->
+  <section class="bn bn2" aria-label="Visita para noivos">
+    <img src="home-pergola.jpg" alt="Mesa do bolo sob o pergolado, com balanços de doces e flores" loading="lazy" decoding="async">
+    <div class="bn2-t">
+      <h2>Vão se casar? Venham conhecer a&nbsp;Quinta</h2>
+      <p>Recebemos visitas todas as semanas. Escolham um dia e vejam o espaço de perto.</p>
+      <a class="btn btn-gold btn-lg" href="https://wa.me/5511956992345" data-wa="Olá! Vamos nos casar e gostaríamos de agendar uma visita à Quinta dos Esquilos.">Agendar visita</a>
     </div>
   </section>
 
@@ -803,7 +927,7 @@ img[src="cha-premium-convidados.jpg"] { object-position: center 78%; }
         <article><img src="cabine.jpg" alt="Cabine de fotos com túnel de LED" loading="lazy"><h3>Cabine de fotos</h3><p>Túnel de LED infinito, personalização com o tema da empresa, adornos e fotos e vídeos para redes sociais.</p></article>
         <article><img src="apresentacao.jpg" alt="Tela de apresentação em salão com cadeiras" loading="lazy"><h3>Apresentação corporativa</h3><p>Tela de 3 m x 2 m, entrada HDMI, mesa de apoio para notebook, áudio e microfones.</p></article>
         <article><img src="inflaveis.jpg" alt="Brinquedo inflável" loading="lazy"><h3>Brinquedos infláveis</h3><p>Escorregador inflável, guerra de cotonete e touro mecânico. Período de 5 horas, com monitor.</p></article>
-        <article><img src="bar-frente.jpg" alt="Bar de chopp" loading="lazy"><h3>Chopp</h3><p>Soft Beer, Germânia, Brahma ou Heineken, em barris de 30 ou 50 litros, com chopeira elétrica.</p></article>
+        <article><img src="casamento-comp-chopp.jpg" alt="Balcão de chopp com três torneiras e copos, em meio ao jardim" loading="lazy" decoding="async" width="1025" height="1535"><h3>Chopp</h3><p>Soft Beer, Germânia, Brahma ou Heineken, em barris de 30 ou 50 litros, com chopeira elétrica.</p></article>
       </div>
       <ul class="chips"><li>Fotografia e vídeo</li><li>Recreadores</li><li>Banda ao vivo</li><li>Gerador stand by</li><li>Pessoas complementares</li></ul>
       <div class="cta-end">
@@ -1064,7 +1188,7 @@ img[src="cha-premium-convidados.jpg"] { object-position: center 78%; }
       <div class="cmp cmp-w">
         <article><img src="casamento-comp-sorvete.jpg" alt="Carrinho de sorvete" loading="lazy" decoding="async" width="762" height="1006"><h3>Carrinho de sorvete</h3><p>Sorvetes tipo picolé, com opções de personalização. Período de 2 horas.</p></article>
         <article><img src="casamento-comp-cama.jpg" alt="Cama elástica gigante no gramado" loading="lazy" decoding="async" width="570" height="754"><h3>Cama elástica</h3><p>Cama elástica gigante com 4 metros de diâmetro. Período de 5 horas, com monitor.</p></article>
-        <article><img src="casamento-comp-chopp.jpg" alt="Balcão de chopp com chopeira elétrica" loading="lazy" decoding="async" width="762" height="1006"><h3>Chopp</h3><p>Soft Beer, Germânia, Brahma ou Heineken, em barris de 30 ou 50 litros, com chopeira elétrica.</p></article>
+        <article><img src="casamento-comp-chopp.jpg" alt="Balcão de chopp com três torneiras e copos, em meio ao jardim" loading="lazy" decoding="async" width="1025" height="1535"><h3>Chopp</h3><p>Soft Beer, Germânia, Brahma ou Heineken, em barris de 30 ou 50 litros, com chopeira elétrica.</p></article>
         <article><img src="casamento-comp-cabine.jpg" alt="Cabine de fotos com túnel de LED" loading="lazy" decoding="async" width="708" height="980"><h3>Cabine de fotos</h3><p>Túnel de LED infinito, personalização com o tema da festa, adornos e fotos e vídeos para redes sociais.</p></article>
         <article><img src="arv1.jpg" alt="Mini arvorismo entre as árvores" loading="lazy" decoding="async"><h3>Mini arvorismo</h3><p>Para crianças e adultos, com monitores e fotos incríveis para recordação.</p></article>
       </div>
@@ -1304,7 +1428,7 @@ img[src="cha-premium-convidados.jpg"] { object-position: center 78%; }
       <div class="cmp cmp-w">
         <article><img src="casamento-comp-sorvete.jpg" alt="Carrinho de sorvete" loading="lazy" decoding="async" width="762" height="1006"><h3>Carrinho de sorvete</h3><p>Sorvetes tipo picolé, com opções de personalização. Período de 2 horas.</p></article>
         <article><img src="casamento-comp-cama.jpg" alt="Cama elástica gigante no gramado" loading="lazy" decoding="async" width="570" height="754"><h3>Cama elástica</h3><p>Cama elástica gigante com 4 metros de diâmetro. Período de 5 horas, com monitor.</p></article>
-        <article><img src="casamento-comp-chopp.jpg" alt="Balcão de chopp com chopeira elétrica" loading="lazy" decoding="async" width="762" height="1006"><h3>Chopp</h3><p>Soft Beer, Germânia, Brahma ou Heineken, em barris de 30 ou 50 litros, com chopeira elétrica.</p></article>
+        <article><img src="casamento-comp-chopp.jpg" alt="Balcão de chopp com três torneiras e copos, em meio ao jardim" loading="lazy" decoding="async" width="1025" height="1535"><h3>Chopp</h3><p>Soft Beer, Germânia, Brahma ou Heineken, em barris de 30 ou 50 litros, com chopeira elétrica.</p></article>
         <article><img src="casamento-comp-cabine.jpg" alt="Cabine de fotos com túnel de LED" loading="lazy" decoding="async" width="708" height="980"><h3>Cabine de fotos</h3><p>Túnel de LED infinito, personalização com o tema da festa, adornos e fotos e vídeos para redes sociais.</p></article>
         <article><img src="festa-comp-inflavel-touro.jpg" alt="Touro mecânico inflável no gramado" loading="lazy" decoding="async" width="708" height="1088"><h3>Brinquedos infláveis</h3><p>Escorregador inflável, guerra de cotonete e touro mecânico. Período de 5 horas, com monitor.</p></article>
         <article><img src="arv1.jpg" alt="Mini arvorismo entre as árvores" loading="lazy" decoding="async"><h3>Mini arvorismo</h3><p>Para crianças e adultos, com monitores e fotos incríveis para recordação.</p></article>
@@ -1545,7 +1669,7 @@ img[src="cha-premium-convidados.jpg"] { object-position: center 78%; }
       <div class="cmp cmp-w">
         <article><img src="casamento-comp-sorvete.jpg" alt="Carrinho de sorvete" loading="lazy" decoding="async" width="762" height="1006"><h3>Carrinho de sorvete</h3><p>Sorvetes tipo picolé, com opções de personalização. Período de 2 horas.</p></article>
         <article><img src="casamento-comp-cama.jpg" alt="Cama elástica gigante no gramado" loading="lazy" decoding="async" width="570" height="754"><h3>Cama elástica</h3><p>Cama elástica gigante com 4 metros de diâmetro. Período de 5 horas, com monitor.</p></article>
-        <article><img src="casamento-comp-chopp.jpg" alt="Balcão de chopp com chopeira elétrica" loading="lazy" decoding="async" width="762" height="1006"><h3>Chopp</h3><p>Soft Beer, Germânia, Brahma ou Heineken, em barris de 30 ou 50 litros, com chopeira elétrica.</p></article>
+        <article><img src="casamento-comp-chopp.jpg" alt="Balcão de chopp com três torneiras e copos, em meio ao jardim" loading="lazy" decoding="async" width="1025" height="1535"><h3>Chopp</h3><p>Soft Beer, Germânia, Brahma ou Heineken, em barris de 30 ou 50 litros, com chopeira elétrica.</p></article>
         <article><img src="casamento-comp-cabine.jpg" alt="Cabine de fotos com túnel de LED" loading="lazy" decoding="async" width="708" height="980"><h3>Cabine de fotos</h3><p>Túnel de LED infinito, personalização com o tema da festa, adornos e fotos e vídeos para redes sociais.</p></article>
         <article><img src="cha-comp-inflavel-branco.jpg" alt="Castelo inflável branco com balões no gramado" loading="lazy" decoding="async" width="1032" height="1600"><h3>Brinquedos infláveis</h3><p>Escorregador inflável, guerra de cotonete e touro mecânico. Período de 5 horas, com monitor.</p></article>
         <article><img src="arv1.jpg" alt="Mini arvorismo entre as árvores" loading="lazy" decoding="async"><h3>Mini arvorismo</h3><p>Para crianças e adultos, com monitores e fotos incríveis para recordação.</p></article>
